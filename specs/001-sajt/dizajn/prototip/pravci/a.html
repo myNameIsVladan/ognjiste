@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pravac A, Dan | Ognjište</title>
+<meta name="description" content="Dvanaest montažnih kuća od 32 do 160 m², svaka u svom dobu dana.">
+<meta name="theme-color" content="#b9c5cf">
+<link rel="icon" href="data:,">
+<link rel="preload" href="pismo/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokeni.css">
+<style>
+/* ---------- zaglavlje ---------- */
+.vrh{position:absolute;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:36px;height:76px;padding:0 var(--rub);color:var(--svjetlo);transition:color 300ms ease}
+.vrh.danju,.danju~main .preskoci{color:var(--tinta)}
+.znak{font-size:23px;font-weight:650;letter-spacing:-.03em;margin-right:auto}
+.vrh nav{display:flex;gap:30px;font-weight:550}
+.vrh nav a{padding:12px 0}
+.vrh .dugme{min-height:44px;padding:0 18px;background:var(--svjetlo);color:var(--tinta)}
+
+/* ---------- dan: scena i pruga ---------- */
+.dan{--pruga:132px;position:relative;height:100svh;min-height:600px;background:#8f9aa0;overflow:hidden}
+.scena{position:absolute;inset:0 0 var(--pruga);container-type:size;isolation:isolate;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.sloj{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+.sloj.vidi{visibility:visible}.sloj{--dno:var(--dno-r)}
+.okvir{--fh:max(100cqh,56.25cqw);--t:calc(100cqh - var(--fh)*(1 - var(--dno)));position:absolute;left:50%;bottom:0;width:max(100cqw,177.78cqh);height:var(--fh);transform:translateX(-50%)}
+.okvir img,.okvir video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.okvir video{transition:opacity 220ms ease}
+.nebo{position:absolute;inset:0;background:linear-gradient(rgb(26 70 116/.5),rgb(26 70 116/.3) 30%,transparent 58%)}
+.sloj.noc .nebo{background:linear-gradient(rgb(16 20 40/.62),rgb(16 20 40/.3) 26%,transparent 56%)}
+.ime{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;pointer-events:none}
+.ime span{position:absolute;left:var(--ix,50%);top:calc(var(--fh)*var(--dno));transform:translate(-50%,-84.5%);font-size:min(calc(92vw/var(--em)),calc((var(--t) - 88px)/.715));font-weight:600;line-height:1;letter-spacing:-.055em;white-space:nowrap;color:var(--svjetlo);transition:transform 1s var(--izlaz),opacity 260ms ease}
+.ceka .ime span{transform:translate(-50%,-30%);opacity:0;transition:none}
+.trava{position:absolute;inset:auto 0 0;height:52%;background:linear-gradient(transparent 8%,rgb(22 20 12/.24) 46%,rgb(18 16 10/.76));pointer-events:none}
+.tekst{position:absolute;z-index:5;left:var(--rub);right:var(--rub);bottom:calc(var(--pruga) + 30px);display:flex;align-items:end;justify-content:space-between;gap:32px;color:var(--svjetlo);pointer-events:none}
+.tekst>*{pointer-events:auto}
+.stanja{display:grid;align-items:end;max-width:min(820px,60vw)}
+.stanja>*{grid-area:1/1;transition:opacity 200ms ease,visibility 200ms}
+.stanja>[hidden]{display:block;opacity:0;visibility:hidden}
+.dan h1{font-size:clamp(34px,3.3vw,54px)}
+.dan h1+p,.o-kuci p{margin-top:12px;font-size:18px;line-height:1.45;max-width:36em}
+.mjere{display:flex;flex-wrap:wrap;gap:4px 26px;font-size:21px;font-weight:600;letter-spacing:-.015em}
+.radnje{display:flex;gap:10px;flex:none}
+.puno{background:var(--svjetlo);color:var(--tinta)}
+.obod{box-shadow:inset 0 0 0 1.5px var(--svjetlo);color:var(--svjetlo)}
+.preskoci{position:absolute;z-index:6;right:var(--rub);top:92px;color:var(--svjetlo);font-weight:550;min-height:44px;padding:0 2px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+
+.pruga{--r:.215;position:absolute;z-index:6;inset:auto 0 0;height:var(--pruga);background:#262d42;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.pruga::-webkit-scrollbar{display:none}
+.pruga ol{background:linear-gradient(90deg,#8d88ab,#a9b4c4 9%,#bccad5 22%,#c6d5de 38%,#c3d2d8 52%,#cbc7b6 62%,#d0ab80 70%,#6b5672 78%,#4b4a6c 87%,#30395a 94%,#222940);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));height:100%;padding:0 calc(var(--rub) - 12px)}
+.pruga button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:end;width:100%;height:100%;padding:0 0 12px;font-size:14px;font-weight:550;line-height:1.2;color:#161c22}
+.pruga li:nth-child(n+10) button{color:var(--svjetlo)}
+.pruga img{width:calc(var(--w)*var(--r)*1px);height:auto;margin-bottom:9px;transform-origin:50% 100%;transition:transform var(--srednje) var(--izlaz)}
+.pruga [aria-current=true] img{transform:scale(1.14)}
+.pruga [aria-current=true]::before{content:"";position:absolute;inset:0 12px auto;height:4px;background:var(--vatra)}
+@media (hover:hover) and (pointer:fine){.pruga button:hover img{transform:scale(1.08)}.pruga [aria-current=true]:hover img{transform:scale(1.14)}.puno:hover{background:#fff}.obod:hover{background:rgb(255 255 255/.14)}.vrh nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}}
+
+/* ---------- ponuda ---------- */
+.ponuda{padding:clamp(72px,9vw,136px) var(--rub) clamp(72px,8vw,120px)}
+.ponuda h2,.osnova h2,.cijena h2{font-size:clamp(36px,4.6vw,72px)}
+.zaglavlje{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.broj{font-size:18px;color:var(--tinta-2)}
+.filteri{display:grid;grid-template-columns:auto auto minmax(150px,1fr) minmax(170px,1fr);gap:16px 44px;align-items:end;margin:clamp(28px,3vw,44px) 0 26px}
+.filteri legend,.filteri .klizac span{font-size:14px;color:var(--tinta-2)}
+.filteri .izbor{gap:0 20px}
+.filteri .izbor legend{width:100%;float:none;padding:0}
+.filteri .izbor span{font-weight:550;border-bottom:2px solid transparent;transition:border-color var(--brzo) ease,color var(--brzo) ease;color:var(--tinta-2)}
+.filteri .izbor input:checked+span{border-color:currentColor;color:var(--tinta)}
+.filteri output{font-weight:600}
+.spisak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38%);gap:clamp(28px,3.4vw,56px);align-items:start}
+.tabela{--kol:112px 1.25fr .9fr .72fr 1fr .95fr 1.05fr;border-top:1px solid var(--tinta)}
+.red{display:grid;grid-template-columns:var(--kol);align-items:center;gap:0 14px;width:100%;min-height:84px;text-align:left;border-bottom:1px solid var(--linija);transition:background-color var(--brzo) ease}
+.red.glava{min-height:44px;font-size:14px;color:var(--tinta-2)}
+.red.glava button{text-align:left;min-height:44px;font-weight:500}
+.red.glava [aria-sort=ascending] button::after{content:" ↑"}
+.red.glava [aria-sort=descending] button::after{content:" ↓"}
+.red.glava [aria-sort=ascending],.red.glava [aria-sort=descending]{color:var(--tinta);font-weight:600}
+.red .mini{display:flex;align-items:end;justify-content:center;height:82px;padding-bottom:5px}
+.red .mini img{width:calc(var(--w)*.186*1px);height:auto}
+.red b{font-size:21px;font-weight:600;letter-spacing:-.02em}
+.red .kljuc{font-weight:600}
+.red .tip,.red .siva{color:var(--tinta-2)}
+.red.bira{background:#dfe3e1}
+.pregled{position:sticky;top:32px}
+.pregled img{width:100%;aspect-ratio:7/5;object-fit:cover;object-position:46% 100%;background:#cfd6d6}
+.pregled strong{display:block;font-size:34px;font-weight:600;letter-spacing:-.035em;margin:18px 0 6px;line-height:1.1}
+.pregled span{font-size:18px;color:var(--tinta-2)}
+.prazno{padding:44px 0;font-size:19px;border-bottom:1px solid var(--linija)}
+.prazno button{font-weight:600;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.napomena{margin-top:20px;font-size:15px;color:var(--tinta-2);max-width:58em}
+
+/* ---------- unutra ---------- */
+.unutra{position:relative;height:260svh;background:var(--noc)}
+.unutra .ljepljivo{position:sticky;top:0;height:100svh;overflow:hidden}
+.unutra figure{position:absolute;inset:0;isolation:isolate}
+.unutra figure img{width:100%;height:100%;object-fit:cover}
+.unutra figure::after{content:"";position:absolute;inset:auto 0 0;height:58%;background:linear-gradient(transparent,rgb(16 11 7/.78))}
+.unutra figcaption{position:absolute;z-index:2;left:var(--rub);right:var(--rub);bottom:clamp(30px,5vw,64px);color:var(--svjetlo)}
+.unutra h2{font-size:clamp(38px,6vw,96px);letter-spacing:-.045em;max-width:11em}
+.unutra p{font-size:clamp(17px,1.35vw,20px);max-width:32em;margin-top:14px}
+#vece{clip-path:inset(0 0 0 100%)}
+
+/* ---------- osnova i cijena ---------- */
+.osnova{background:var(--bela,#eceeed);padding:clamp(72px,8vw,120px) 0 0;overflow:hidden}
+.osnova>.zaglavlje{padding:0 var(--rub)}
+.osnova .zaglavlje p{max-width:25em;color:var(--tinta-2);font-size:18px}
+.tlo{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 24px;align-items:center;padding-right:var(--rub)}
+.crtez{position:relative;aspect-ratio:16/10;margin-left:-3%}
+.crtez>img{width:100%;height:100%}
+.soba{position:absolute;outline-offset:-2px;transition:background-color var(--brzo) ease,box-shadow var(--brzo) ease}
+.soba[data-bira]{background:rgb(255 138 61/.30);box-shadow:inset 0 0 0 2px #e8641b}
+.kota{position:absolute;color:var(--tinta);font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.kota::before{content:"";position:absolute;background:var(--tinta)}
+.kota span{position:relative;background:var(--bela,#eceeed);padding:0 10px}
+.kota.x{height:20px}.kota.x::before{inset:9px 0 auto;height:1px}.kota.x{border-inline:1px solid var(--tinta)}
+.kota.y{width:20px;border-block:1px solid var(--tinta)}.kota.y::before{inset:0 auto 0 9px;width:1px}.kota.y span{padding:6px 0;white-space:nowrap;writing-mode:vertical-rl;transform:rotate(180deg)}
+.sobe button{display:flex;justify-content:space-between;gap:16px;width:100%;min-height:50px;align-items:center;text-align:left;border-bottom:1px solid rgb(25 32 31/.2);font-weight:500}
+.sobe button b{font-weight:600;white-space:nowrap}
+.sobe [data-bira]{font-weight:600;box-shadow:inset 0 -2px 0 #e8641b}
+.sobe p{display:flex;justify-content:space-between;padding-top:14px;font-weight:600;font-size:19px}
+
+.cijena{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px clamp(40px,7vw,120px);background:var(--bela,#eceeed);padding:clamp(40px,6vw,90px) var(--rub) clamp(80px,9vw,140px)}
+.faza{display:flex;gap:28px;margin-bottom:26px}
+.faza legend{display:none}
+.faza span{font-size:19px;font-weight:600;color:var(--tinta-2);border-bottom:2px solid transparent;transition:color var(--brzo) ease,border-color var(--brzo) ease}
+.faza input:checked+span{color:var(--tinta);border-color:var(--tinta)}
+.iznos{font-size:clamp(56px,7.6vw,122px);font-weight:600;letter-spacing:-.045em;line-height:.95;margin-bottom:16px;font-variant-numeric:proportional-nums}
+.cijena .puno{background:var(--tinta);color:var(--svjetlo);margin-top:30px}
+.stavke li{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid rgb(25 32 31/.2);font-size:18px}
+.stavke li span:last-child{font-weight:600;white-space:nowrap}
+.stavke .nema{color:#5c6663}.stavke .nema span:last-child{font-weight:450}
+
+/* ---------- upit ---------- */
+.upit{position:relative;min-height:100svh;color:var(--svjetlo);background:var(--noc);display:grid;grid-template-rows:1fr auto;align-items:end;overflow:hidden}
+.upit img{position:absolute;inset:0 0 auto;width:100%;height:84%;object-fit:cover;object-position:50% 100%}
+.upit::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(transparent 26%,rgb(18 20 26/.62) 60%,var(--noc) 84%)}
+.upit form{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px clamp(40px,7vw,120px);align-items:end;padding:120px var(--rub) 44px}
+.upit h2{font-size:clamp(42px,6.4vw,104px);letter-spacing:-.05em}
+.upit .polja{display:grid;gap:18px}
+.upit .izbor{gap:0 26px}.upit .izbor legend{width:100%;float:none;opacity:.8}
+.upit .izbor span{font-size:19px;font-weight:600;opacity:.72;border-bottom:2px solid transparent;transition:opacity var(--brzo) ease,border-color var(--brzo) ease}
+.upit .izbor input:checked+span{opacity:1;border-color:var(--vatra)}
+.upit .unos{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:end}
+.upit .unos label{display:grid;gap:2px;font-size:15px}
+.upit .unos input{height:50px;border-bottom:1.5px solid var(--svjetlo);font-size:19px;outline-offset:6px;min-width:0;width:100%}
+.upit .unos input::placeholder{color:rgb(247 245 239/.62)}
+.odgovor{min-height:1.5em}
+.kraj{position:relative;z-index:2;padding:20px var(--rub) 28px;font-size:14px;border-top:1px solid rgb(255 255 255/.22);grid-column:1}
+
+/* ---------- telefon ---------- */
+@media (max-width:1080px){
+  .filteri{grid-template-columns:1fr 1fr}
+  .spisak{grid-template-columns:1fr}.pregled{display:none}
+  .tlo{grid-template-columns:minmax(0,1fr);padding:0 var(--rub)}.crtez{margin:0 calc(var(--rub)*-1)}
+}
+@media (max-width:760px){
+  .vrh{height:64px;gap:12px}.vrh nav{display:none}.vrh .dugme{min-height:44px;padding:0 15px;font-size:15px}
+  .dan{--pruga:118px;height:100svh}
+  .okvir{--fh:max(100cqh,200cqw);width:max(100cqw,50cqh)}
+  .ime span{left:50%;font-size:min(calc(92vw/var(--em)),30svh)}.sloj{--dno:var(--dno-p)}
+  .trava{height:46%}
+  .tekst{flex-direction:column;align-items:stretch;gap:18px;bottom:calc(var(--pruga) + 20px)}
+  .stanja{max-width:none}
+  .dan h1{font-size:36px}.dan h1+p,.o-kuci p{font-size:16px;margin-top:8px}
+  .mjere{font-size:18px;gap:2px 18px}
+  .radnje .dugme{flex:1;padding:0 12px}
+  .preskoci{top:62px}
+  .pruga{scroll-snap-type:x mandatory}
+  .pruga ol{grid-template-columns:repeat(12,96px);width:max-content;padding:0 calc(50vw - 48px);background:linear-gradient(90deg,#8d88ab 10%,#a9b4c4 17%,#bccad5 28%,#c6d5de 40%,#c3d2d8 52%,#cbc7b6 59%,#d0ab80 65%,#6b5672 71%,#4b4a6c 80%,#30395a 85%,#222940 90%)}
+  .pruga li{scroll-snap-align:center}
+  .pruga button{font-size:13.5px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  .filteri{grid-template-columns:minmax(0,1fr);gap:18px;overflow-x:clip;margin-left:calc(var(--rub)*-1);margin-right:calc(var(--rub)*-1);padding:0 var(--rub)}
+  .filteri .izbor{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--rub)*-1);padding-right:var(--rub);display:flex}
+  .filteri .izbor legend{position:absolute;width:1px;overflow:hidden;clip-path:inset(50%)}
+  .filteri .izbor label{flex:none}
+  .tabela{--kol:104px 1fr auto}
+  .red{min-height:92px;gap:0 12px;grid-template-rows:auto auto;align-content:center}
+  .red.glava{display:none}
+  .red .mini{grid-row:1/3;height:80px}.red .mini img{width:calc(var(--w)*.21*1px)}
+  .red b{align-self:end}.red .kljuc{align-self:end;grid-column:3;grid-row:1;font-size:17px}
+  .red .m2{grid-column:2;grid-row:2;align-self:start;font-size:15px;color:var(--tinta-2)}
+  .red .siva{grid-column:3;grid-row:2;align-self:start;font-size:15px;text-align:right}
+  .red .tip,.red .sobe-t{display:none}
+  .red .siva::before{content:"siva "}
+  .unutra figcaption{bottom:34px}
+  .crtez{width:106vw;margin:14px 0 0 calc(-3vw - var(--rub))}.kota{font-size:13px}.kota span{padding:0 6px}.osnova{padding-bottom:12px}
+  .cijena{grid-template-columns:1fr}
+  .upit form{grid-template-columns:1fr;padding-top:50svh}
+  .upit img{height:auto;aspect-ratio:1/2;top:-16svh}
+  .upit .unos{grid-template-columns:1fr;gap:18px}
+}
+</style>
+</head>
+<body data-pravac="a">
+<header class="vrh">
+  <a class="znak" href="#dan">Ognjište</a>
+  <nav aria-label="Glavni meni"><a href="#kuce">Kuće</a><a href="#unutra">Unutra</a><a href="#osnova">Osnova</a><a href="#cijena">Cijena</a></nav>
+  <a class="dugme" href="#upit">Pošalji upit</a>
+</header>
+
+<main>
+<section class="dan" id="dan" aria-label="Dvanaest kuća kroz jedan dan">
+  <div class="scena" id="scena"></div>
+  <button class="preskoci" id="preskoci" hidden>Preskoči</button>
+  <div class="tekst">
+    <div class="stanja" aria-live="polite">
+      <div id="uvod"><h1>Dvanaest kuća, od zore do ponoći</h1><p>Montažne kuće od 32 do 160 m². Povuci dan ulijevo ili udesno i nađi svoju.</p></div>
+      <div id="o" class="o-kuci" hidden><div class="mjere"></div><p></p></div>
+    </div>
+    <div class="radnje"><a class="dugme puno" id="gl" href="#kuce">Izaberi kuću</a><a class="dugme obod" href="#upit">Pošalji upit</a></div>
+  </div>
+  <div class="pruga" id="pruga"><ol></ol></div>
+</section>
+
+<section class="ponuda" id="kuce">
+  <div class="zaglavlje"><h2>Sve kuće i cijene</h2><p class="broj" id="broj" aria-live="polite"></p></div>
+  <form class="filteri" id="filteri"></form>
+  <div class="spisak">
+    <div>
+      <div class="tabela" role="table" aria-label="Kuće"><div class="red glava" role="row"></div><div id="redovi" role="rowgroup"></div></div>
+      <p class="napomena">Cijene su primjer za demo sajt. Minijature su u istoj razmjeri, pa se veličina kuća može uporediti na prvi pogled. Zora, Podne, Suton i Ponoć imaće i 3D obilazak.</p>
+    </div>
+    <div class="pregled" id="pregled"><img alt="" loading="lazy"><p><strong></strong><span></span></p></div>
+  </div>
+</section>
+
+<section class="unutra" id="unutra">
+  <div class="ljepljivo">
+    <figure><img src="slike/e/trpeza.webp" alt="Trpeza i kuhinja kuće Suton po danu, sunce pada na zid" loading="lazy"><figcaption><h2>Suton u pet popodne</h2><p>Sunce ulazi kroz stakleni zabat i stiže do kuhinje. Trpeza, terasa i livada su u jednom pogledu.</p></figcaption></figure>
+    <figure id="vece"><img src="slike/e/dnevna.webp" alt="Dnevna soba kuće Suton uveče, sa pogledom na brda" loading="lazy" style="object-position:38% 50%"><figcaption><h2>Dva sata kasnije</h2><p>Vatra i lampe preuzimaju sobu. Plafon prati krov, pa je u sredini visoka preko pet metara.</p></figcaption></figure>
+  </div>
+</section>
+
+<section class="osnova" id="osnova">
+  <div class="zaglavlje"><h2>Osnova kuće Suton</h2><p>Presjek kroz isti model koji vidiš u obilasku. Dodirni sobu da vidiš njenu površinu.</p></div>
+  <div class="tlo"><div class="crtez" id="crtez"><img class="stopi" src="slike/e/o_suton_a.webp" alt="Osnova: dnevna soba sa kuhinjom lijevo, dvije spavaće sobe dolje desno, ulaz, kupatilo i ostava gore desno" loading="lazy"></div><div class="sobe" id="sobe"></div></div>
+</section>
+<section class="cijena" id="cijena">
+  <div><form id="faza"><fieldset class="izbor faza"><legend>Faza gradnje</legend><label><input type="radio" name="f" value="siva"><span>Siva faza</span></label><label><input type="radio" name="f" value="kljuc" checked><span>Ključ u ruke</span></label></fieldset></form>
+    <p class="iznos" id="iznos"></p><p>Primjer cijene za Suton, 100 m². Konačnu ponudu dobijaš kad znamo gdje se gradi.</p><a class="dugme puno" href="#upit">Pošalji upit za Suton</a></div>
+  <ul class="stavke" id="stavke"></ul>
+</section>
+
+<section class="upit" id="upit">
+  <picture><source media="(max-width:760px)" srcset="slike/l/ponoc-p.webp"><img src="slike/l/ponoc.webp" alt="" loading="lazy"></picture>
+  <form id="forma"><h2>Reci nam gdje gradiš</h2>
+    <div class="polja"><fieldset class="izbor"><legend>Plac</legend><label><input type="radio" name="plac" checked><span>Imam plac</span></label><label><input type="radio" name="plac"><span>Tražim plac</span></label><label><input type="radio" name="plac"><span>Još biram kuću</span></label></fieldset>
+      <div class="unos"><label>Mjesto<input name="mjesto" placeholder="Žabljak, Kolašin, Bar…" autocomplete="off"></label><button class="dugme puno">Nastavi</button></div><p class="odgovor" aria-live="polite"></p></div></form>
+  <p class="kraj">Ognjište je demo sajt. Ime, kuće i cijene su primjer.</p>
+</section>
+</main>
+
+<script src="slike/mjere.js"></script>
+<script src="kuce.js"></script>
+<script>
+const $ = (s, e = document) => e.querySelector(s), uski = matchMedia('(max-width:760px)'), miran = matchMedia('(prefers-reduced-motion:reduce)').matches
+/* visina na kojoj ime stoji na nebu, u % snimka (računar, telefon) i najveća veličina slova u svh */
+const NEBO = { zora: [36, 45, 76], rosa: [47, 50.5], jutro: [42, 53], prisoje: [39, 50.8], podne: [38, 51], hlad: [50, 55.5], zavjetrina: [33, 47.5], predah: [38, 51], suton: [33, 49], sumrak: [31, 48], mjesecina: [27.5, 43, 77], ponoc: [29.5, 46.5] }
+const scena = $('#scena'), pruga = $('#pruga'), n = KUCE.length, dir = () => uski.matches ? '-p' : ''
+const mini = k => { const m = MJERE.mini[k.id] || [400, 280]; return `<img src="slike/z/${k.id}.webp" width="${m[0]}" height="${m[1]}" style="--w:${m[0]}" alt="" loading="lazy" draggable="false">` }
+
+scena.innerHTML = KUCE.map(k => `<div class="sloj${U.min(k.sat) < 360 || U.min(k.sat) > 1140 ? ' noc' : ''}" style="--dno-r:${NEBO[k.id][0] / 100};--dno-p:${NEBO[k.id][1] / 100}${NEBO[k.id][2] ? `;--ix:calc(50% + (${NEBO[k.id][2]} - 50)*1vw)` : ''}"><div class="okvir"><img alt="Kuća ${k.ime} na livadi u ${k.sat}" draggable="false"><div class="nebo"></div><div class="ime" aria-hidden="true"><span>${k.ime}</span></div></div><div class="trava"></div></div>`).join('')
+$('ol', pruga).innerHTML = KUCE.map((k, i) => `<li><button data-i="${i}" aria-label="${k.ime}, ${k.m2} m², ${k.sat}">${mini(k)}<span>${k.ime}</span></button></li>`).join('')
+const sloj = [...scena.children], dug = [...pruga.querySelectorAll('button')]
+/* širina svakog imena u em, da veliko ime uvijek tačno stane */
+const izmjeri = () => { const c = document.createElement('canvas').getContext('2d'); c.font = '600 100px "Instrument Sans"'; KUCE.forEach((k, i) => sloj[i].style.setProperty('--em', (c.measureText(k.ime).width / 100 - .055 * k.ime.length + .06).toFixed(3))) }
+izmjeri(); document.fonts.load('600 100px "Instrument Sans"', 'Mješčžć').then(izmjeri)
+
+/* slike: izabrana, pa susjedi, pa ostale */
+const gotovo = new Map(), ucitaj = i => {
+  const kljuc = i + dir(); if (gotovo.has(kljuc)) return gotovo.get(kljuc)
+  const s = `${KUCE[i].id}${dir()}.webp`, im = $('img', sloj[i]), m = new Image(); im.src = 'slike/l/' + s; m.src = 'slike/n/' + s
+  const p = Promise.all([im.decode(), m.decode()]).catch(() => {}).then(() => { const x = $('.ime', sloj[i]).style; x.webkitMaskImage = x.maskImage = `url(slike/n/${s})` }); gotovo.set(kljuc, p); return p
+}
+const redom = async od => { for (let d = 1; d < n; d++) for (const i of [od + d, od - d]) if (i >= 0 && i < n) await ucitaj(i) }
+
+let sad = 8, brojac = 1, listao = false, kretnja = null
+const mjere = k => `<span>${k.sat}</span><span>${k.m2} m²</span><span>${U.sobe(k.sobe)}</span><span>${U.eur(k.kljuc)}</span>`
+function oznaci(i) {
+  sad = i; $('.vrh').classList.toggle('danju', i > 0 && i < 9); dug.forEach((d, j) => d.setAttribute('aria-current', j === i)); if (!listao) return
+  const k = KUCE[i], o = $('#o'); $('#uvod').hidden = true; o.hidden = false; $('.mjere', o).innerHTML = mjere(k); $('p', o).textContent = k.opis; $('#gl').textContent = 'Uporedi sve kuće'
+}
+/* jedan zid prelazi preko ekrana: iza njega je ista livada u drugo doba dana */
+async function idi(i, ms = 900) {
+  if (i === sad) return; kraj_uvoda(); listao = true; const smjer = i > sad ? 1 : -1, moj = ++brojac; oznaci(i); ucitaj(i); if (i + smjer >= 0 && i + smjer < n) ucitaj(i + smjer)
+  await ucitaj(i); if (moj !== brojac) return
+  if (kretnja) { kretnja.finish(); kretnja = null }
+  const s = sloj[i]; s.style.zIndex = brojac; s.style.clipPath = ''; s.classList.add('vidi')
+  const zav = () => sloj.forEach((x, j) => { if (j !== i) { x.classList.remove('vidi'); x.style.clipPath = '' } })
+  if (miran || !ms) return zav()
+  const a = s.animate([{ clipPath: smjer > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: ms, easing: 'cubic-bezier(.77,0,.175,1)' }); kretnja = a; a.onfinish = () => { if (kretnja === a) kretnja = null; if (moj === brojac) zav() }
+}
+/* ivica prati prst: x je položaj u danu, npr. 8,3 = Suton, a Sumrak je ušao 30% */
+function stani(x) {
+  x = Math.max(0, Math.min(n - 1, x)); const a = Math.floor(x), f = x - a, b = Math.min(n - 1, a + 1); if (kretnja) { kretnja.finish(); kretnja = null } brojac++
+  ucitaj(a); ucitaj(b); sloj.forEach((s, j) => s.classList.toggle('vidi', j === a || (j === b && f > 0))); sloj[a].style.zIndex = 1; sloj[a].style.clipPath = ''; if (b !== a) { sloj[b].style.zIndex = 2; sloj[b].style.clipPath = `inset(0 0 0 ${(1 - f) * 100}%)` }
+  const i = Math.round(x); if (i !== sad) oznaci(i); return x
+}
+
+/* vuča po sceni i pruzi (računar) */
+let hvat = null, poz = 8
+const sjedi = (od, doo) => { const t0 = performance.now(), ms = Math.max(220, Math.abs(doo - od) * 700), korak = t => { const p = Math.min(1, (t - t0) / ms), e = 1 - (1 - p) ** 4; poz = stani(od + (doo - od) * e); if (p < 1 && !hvat) anim = requestAnimationFrame(korak) }; cancelAnimationFrame(anim); anim = requestAnimationFrame(korak) }; let anim = 0
+scena.addEventListener('pointerdown', e => { if (e.button) return; hvat = { x: e.clientX, y: e.clientY, od: sad, t: e.timeStamp, ziv: false } })
+addEventListener('pointermove', e => { if (!hvat) return; const dx = e.clientX - hvat.x; if (!hvat.ziv) { if (Math.abs(dx) < 6) return; hvat.ziv = true; kraj_uvoda(); listao = true; scena.setPointerCapture?.(e.pointerId) } poz = stani(hvat.od - dx / (innerWidth * (uski.matches ? .8 : .55))) })
+const pusti = e => { if (!hvat) return; const h = hvat; hvat = null; if (!h.ziv) return; const v = (h.x - e.clientX) / Math.max(1, e.timeStamp - h.t); let c = Math.round(poz); if (c === h.od && Math.abs(v) > .35) c = h.od + Math.sign(v); c = Math.max(0, Math.min(n - 1, c)); oznaci(c); sjedi(poz, c); prati(c) }
+addEventListener('pointerup', pusti); addEventListener('pointercancel', pusti)
+/* na telefonu je pruga obično listanje, pa dan ide tačno za palcem */
+let odKoda = 0
+const prati = i => { if (uski.matches) { odKoda = performance.now() + 700; pruga.scrollTo({ left: i * 96, behavior: miran ? 'auto' : 'smooth' }) } }
+pruga.addEventListener('scroll', () => { if (!uski.matches || hvat || performance.now() < odKoda) return; const x = pruga.scrollLeft / 96; if (!listao && Math.abs(x - 8) < .04) return; kraj_uvoda(); listao = true; oznaci(Math.round(Math.max(0, Math.min(n - 1, x)))); poz = stani(x) }, { passive: true })
+pruga.addEventListener('click', e => { const d = e.target.closest('button'); if (d) { idi(+d.dataset.i); prati(+d.dataset.i); poz = +d.dataset.i } })
+addEventListener('keydown', e => { if (!/^Arrow(Left|Right)$/.test(e.key) || e.target.matches('input') || scrollY > innerHeight * .5) return; const i = Math.max(0, Math.min(n - 1, sad + (e.key === 'ArrowRight' ? 1 : -1))); idi(i, 0); prati(i); poz = i })
+
+/* uvod: kuća se sastavi oko vatre, pa se ime podigne iza krova */
+let uvodV = null
+function kraj_uvoda() { if (!uvodV) return; const v = uvodV; uvodV = null; $('#preskoci').hidden = true; v.style.opacity = 0; sloj[8].classList.remove('ceka'); setTimeout(() => v.remove(), 260) }
+sloj[8].classList.add('vidi'); oznaci(8); if (uski.matches) pruga.scrollLeft = 8 * 96
+{
+  const u = 'slike/c/sklapanje' + dir()
+  if (!miran && !location.hash && MJERE['uvod' + dir()]) {
+    const v = document.createElement('video'); Object.assign(v, { muted: true, playsInline: true, autoplay: true, src: u + '.mp4', poster: u + '.webp' }); v.setAttribute('aria-hidden', 'true'); $('.nebo', sloj[8]).before(v); sloj[8].classList.add('ceka'); uvodV = v; $('#preskoci').hidden = false
+    v.addEventListener('timeupdate', () => { if (v.duration && v.currentTime > v.duration - .45) sloj[8].classList.remove('ceka') }); v.addEventListener('ended', kraj_uvoda); v.addEventListener('error', kraj_uvoda); setTimeout(() => { if (uvodV && v.currentTime < .05) kraj_uvoda() }, 4000); $('#preskoci').onclick = kraj_uvoda
+  }
+  ucitaj(8).then(() => redom(8))
+}
+uski.addEventListener('change', () => { ucitaj(sad); redom(sad) })
+
+/* ponuda: tabela sa sortiranjem i filterima */
+const KOL = [['', ''], ['ime', 'Kuća'], ['tip', 'Tip'], ['m2', 'Površina'], ['sobe', 'Spavaće'], ['siva', 'Siva faza'], ['kljuc', 'Ključ u ruke']], redovi = $('#redovi'); let red = ['sat', 1], vidljive = KUCE, izabrana = 'suton'
+$('.red.glava').innerHTML = KOL.map(([k, t]) => `<span role="columnheader" ${k ? `data-k="${k}"` : ''}>${k ? `<button>${t}</button>` : ''}</span>`).join('')
+const crtajRedove = () => {
+  const v = [...vidljive].sort((a, b) => { const [k, s] = red, x = a[k], y = b[k]; return s * (typeof x === 'number' ? x - y : k === 'sat' ? KUCE.indexOf(a) - KUCE.indexOf(b) : x.localeCompare(y, 'sr-Latn')) })
+  redovi.innerHTML = v.length ? v.map(k => `<button class="red" role="row" data-id="${k.id}" style="view-transition-name:r-${k.id}"><span class="mini" role="cell">${mini(k)}</span><b role="cell">${k.ime}</b><span class="tip" role="cell">${k.tip}</span><span class="m2" role="cell">${k.m2} m²</span><span class="sobe-t" role="cell">${k.sobe}</span><span class="siva" role="cell">${U.eur(k.siva)}</span><span class="kljuc" role="cell">${U.eur(k.kljuc)}</span></button>`).join('') : '<p class="prazno">Nijedna kuća ne ispunjava sve uslove. <button type="reset" form="filteri">Vrati sve kuće</button></p>'
+  redovi.querySelector(`[data-id="${izabrana}"]`)?.classList.add('bira'); document.querySelectorAll('.glava [data-k]').forEach(h => h.setAttribute('aria-sort', h.dataset.k === red[0] ? (red[1] > 0 ? 'ascending' : 'descending') : 'none'))
+}
+const sjedniRedove = odmah => !odmah && redovi.children.length && document.startViewTransition && !miran && scrollY > 100 ? document.startViewTransition(crtajRedove) : crtajRedove()
+$('.red.glava').addEventListener('click', e => { const k = e.target.closest('[data-k]')?.dataset.k; if (k) { red = [k, red[0] === k ? -red[1] : 1]; sjedniRedove() } })
+$('#filteri').innerHTML = FILTERI
+filteri($('#filteri'), (v, s, klizi) => { const isto = v.length === vidljive.length && v.every((k, i) => k === vidljive[i]); vidljive = v; $('#broj').textContent = v.length === 12 ? '12 kuća, od 32 do 160 m²' : U.kuca(v.length) + ' od 12'; if (!isto || !redovi.children.length) sjedniRedove(klizi) })
+const preg = $('#pregled'), pokazi = id => { const k = KUCE.find(x => x.id === id); izabrana = id; redovi.querySelectorAll('.red').forEach(r => r.classList.toggle('bira', r.dataset.id === id)); $('img', preg).src = `slike/l/${id}.webp`; $('strong', preg).textContent = k.ime; $('span', preg).textContent = k.opis }
+pokazi('suton'); redovi.addEventListener('pointerover', e => { const r = e.target.closest('.red'); if (r && e.pointerType === 'mouse') pokazi(r.dataset.id) }); redovi.addEventListener('focusin', e => { const r = e.target.closest('.red'); if (r) pokazi(r.dataset.id) })
+redovi.addEventListener('click', e => { const r = e.target.closest('.red'); if (!r) return; const i = KUCE.findIndex(k => k.id === r.dataset.id); scrollTo({ top: 0 }); idi(i, 0); listao = true; oznaci(i); prati(i); poz = i })
+
+/* unutra: zid prelazi preko sobe kako listaš */
+{ const s = $('#unutra'), v = $('#vece'); let ceka = false; const r = () => { ceka = false; const b = s.getBoundingClientRect(), p = Math.max(0, Math.min(1, (-b.top - innerHeight * .25) / (b.height - innerHeight * 1.6))); v.style.clipPath = `inset(0 0 0 ${(1 - p) * 100}%)` }; addEventListener('scroll', () => { if (!ceka) { ceka = true; requestAnimationFrame(r) } }, { passive: true }); r() }
+
+/* osnova */
+{ const c = $('#crtez'), l = $('#sobe'); document.body.style.setProperty('--bela', MJERE.boje.o_suton_a || '#eceeed')
+  c.insertAdjacentHTML('beforeend', SOBE.map((s, i) => { const [x0, y0] = U.osnova(s.x[0], s.y[1]), [x1, y1] = U.osnova(s.x[1], s.y[0]); return `<button class="soba" data-s="${i}" aria-label="${s.ime}, ${U.br(s.m2)} m²" style="left:${x0}%;top:${y0}%;width:${x1 - x0}%;height:${y1 - y0}%"></button>` }).join('') + (() => { const [a, t] = U.osnova(-7.5, 4.95), [b] = U.osnova(7.5, 0), [l2, y0] = U.osnova(8.35, 3.8), [, y1] = U.osnova(0, -3.8); return `<div class="kota x" style="left:${a}%;width:${b - a}%;top:${t}%"><span>15,0 m</span></div><div class="kota y" style="left:${l2}%;top:${y0}%;height:${y1 - y0}%"><span>7,6 m</span></div>` })())
+  l.innerHTML = SOBE.map((s, i) => `<button data-s="${i}"><span>${s.ime}</span><b>${U.br(s.m2)} m²</b></button>`).join('') + '<p><span>Ukupno</span><span>99,7 m²</span></p>'
+  const bira = i => document.querySelectorAll('#osnova [data-s]').forEach(b => b.toggleAttribute('data-bira', b.dataset.s === i)); $('#osnova').addEventListener('pointerover', e => { const b = e.target.closest('[data-s]'); if (e.pointerType === 'mouse') bira(b?.dataset.s) }); $('#osnova').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) bira(b.dataset.s) }); $('#osnova').addEventListener('focusin', e => bira(e.target.closest('[data-s]')?.dataset.s)) }
+
+/* cijena */
+{ const k = KUCE[8], f = $('#faza'), r = () => { const siva = f.f.value === 'siva', j = siva ? 1 : 2; $('#iznos').textContent = U.eur(siva ? k.siva : k.kljuc); $('#stavke').innerHTML = FAZE.map(s => { const v = s[j]; return `<li class="${v === 1 ? '' : 'nema'}"><span>${s[0]}</span><span>${v === 1 ? 'uključeno' : v || 'nije uključeno'}</span></li>` }).join('') }; f.addEventListener('change', r); r() }
+$('#forma').addEventListener('submit', e => { e.preventDefault(); $('.odgovor').textContent = 'Ovo je prototip: upit se još ne šalje.' })
+</script>
+</body>
+</html>

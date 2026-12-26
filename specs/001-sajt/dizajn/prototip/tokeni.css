@@ -1,0 +1,38 @@
+/* Ognjište, pravac A (izabran 25. 12. 2026, bez teme dana). Jedini izvor boja, slova, razmaka i kretanja. */
+@font-face{font-family:"Instrument Sans";src:url(pravci/pismo/instrument-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:"Instrument Sans";src:url(pravci/pismo/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  /* boje; u zagradi je kontrast na podlozi na kojoj se koriste */
+  --tinta:#19201f;            /* tekst na papiru (14,2) i na svjetlom */
+  --tinta-2:#55605d;          /* sporedni tekst na papiru (5,6) */
+  --papir:#eceeed;            /* podloga stranice */
+  --papir-2:#dfe3e1;          /* izabran red, polje pod mišem */
+  --linija:#c9cfcc;           /* linija između redova, ne nosi značenje */
+  --ivica:#75807c;            /* ivica polja i kvadratića (3,5) */
+  --svjetlo:#f7f5ef;          /* tekst na snimku i na noći (16,5) */
+  --svjetlo-2:#b9c0bf;        /* sporedni tekst na noći (9,8) */
+  --noc:#12171c;              /* tamna podloga */
+  --noc-2:#1d242b;            /* polje na tamnoj podlozi */
+  --vatra:#ff8a3d;            /* samo izabrano i vatra; nikad tekst na papiru */
+  --vatra-t:#b04208;          /* vatra kad mora da se čita na papiru (5,0) */
+  --greska:#a8231a;           /* greška na papiru (6,2) */
+  --greska-n:#ffb0a3;         /* greška na noći (10,3) */
+
+  /* slova */
+  --pismo:"Instrument Sans",system-ui,sans-serif;
+  --t-sitno:14px; --t-tekst:16px; --t-uvod:18px; --t-jako:21px;
+  --t-h3:clamp(24px,2vw,30px); --t-h2:clamp(34px,4.6vw,72px); --t-h1:clamp(44px,6.4vw,104px);
+
+  /* razmaci */
+  --r1:4px; --r2:8px; --r3:12px; --r4:20px; --r5:32px; --r6:52px; --r7:84px; --r8:136px;
+  --rub:clamp(18px,3.2vw,52px);
+  --dodir:44px;               /* najmanja površina za prst */
+
+  /* oblik: ploče su ravne kao elementi kuće, bez zaobljenja i sjenki */
+  --radijus:0; --linija-d:1px;
+
+  /* kretanje */
+  --izlaz:cubic-bezier(.23,1,.32,1);      /* nešto dolazi na ekran */
+  --sjeda:cubic-bezier(.77,0,.175,1);     /* zid klizi i sjeda na mjesto */
+  --brzo:160ms; --srednje:280ms; --panel:420ms; --zid:900ms;
+}

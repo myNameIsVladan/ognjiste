@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dijelovi | Ognjište</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../tokeni.css"><link rel="stylesheet" href="dijelovi.css">
+<style>
+main{padding:128px var(--rub) var(--r8)}
+main>h1{margin-bottom:var(--r6)}
+section{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px 40px;padding:36px 0;border-top:1px solid var(--tinta)}
+section>h2{font-size:24px;letter-spacing:-.025em}
+.red-d{display:flex;flex-wrap:wrap;gap:26px 34px;align-items:start}
+.red-d>div{display:grid;gap:9px;justify-items:start}.red-d small,.p small{font-size:14px;color:var(--tinta-2)}
+.boje{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.boje i{display:block;height:84px;margin-bottom:8px}.boje b{display:block;font-weight:600}
+.fok{outline:2px solid currentColor;outline-offset:3px}
+.pritisnuto{transform:scale(.97)}
+.p{display:grid;gap:22px;max-width:760px}
+.dvije{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px 40px}
+.tama{background:var(--noc);color:var(--svjetlo);padding:26px}.tama small{color:var(--svjetlo-2)}
+
+@media (max-width:760px){section{grid-template-columns:minmax(0,1fr)}main{padding-top:96px}}
+</style>
+</head>
+<body>
+<header class="vrh"></header>
+<main>
+<h1>Dijelovi</h1>
+<section><h2>Boje</h2><div class="p" style="max-width:none"><div class="boje" id="boje"></div></div></section>
+<section><h2>Slova</h2><div class="p"><div><div style="font-size:var(--t-h1);font-weight:600;letter-spacing:-.05em;line-height:1">Kuće i cijene</div><small>Naslov ekrana, 44 do 104 px, 600</small></div><div><h2>Šta dobijaš</h2><small>Naslov dijela, 34 do 72 px, 600</small></div><div><h3>Ključ u ruke</h3><small>Manji naslov, 24 do 30 px, 600</small></div><div><p style="font-size:var(--t-uvod)">Čista rečenica u veličini za uvod, 18 px. Cifre su iste širine: 89.000 €, 111,5 m².</p><small>Uvod 18, tekst 16, sitno 14. Ispod 14 px nema teksta.</small></div></div></section>
+<section><h2>Dugme</h2><div class="p"><div class="red-d"><div><button class="dugme">Pošalji upit</button><small>glavno</small></div><div><button class="dugme" style="background:#000">Pošalji upit</button><small>miš iznad</small></div><div><button class="dugme pritisnuto">Pošalji upit</button><small>pritisnuto</small></div><div><button class="dugme fok">Pošalji upit</button><small>fokus</small></div><div><button class="dugme" aria-busy="true" disabled>Šaljem</button><small>radi</small></div><div><button class="dugme" disabled>Pošalji upit</button><small>isključeno</small></div><div><button class="dugme obod">Podijeli</button><small>drugo</small></div><div><button class="veza">Nazad</button><small>veza</small></div></div>
+<div class="tama red-d"><div><button class="dugme svijetlo">Izaberi kuću</button><small>na snimku i na noći</small></div><div><button class="dugme obod">Pošalji upit</button><small>drugo</small></div><div><button class="dugme svijetlo fok">Izaberi kuću</button><small>fokus</small></div></div></div></section>
+<section><h2>Izbor i klizač</h2><div class="p dvije"><form><fieldset class="izbor"><legend>Tip</legend><label><input type="radio" name="a" checked><span>Sve</span></label><label><input type="radio" name="a"><span>Prizemna</span></label><label><input type="radio" name="a"><span>Na sprat</span></label><label><input type="radio" name="a" disabled><span>Nedostupno</span></label></fieldset></form><label class="klizac"><span>Cijena</span><output>do 90.000 €</output><input type="range" style="--p:58%" value="58" oninput="this.style.setProperty('--p',this.value+'%')"></label></div></section>
+<section><h2>Kartica kuće</h2><div class="p" style="max-width:none"><div class="karte" id="kt" style="width:100%"></div></div></section>
+<section><h2>Uzorak i dodatak</h2><div class="p"><form class="uzorci" id="uz" style="max-width:440px"></form><div style="max-width:440px"><label class="kvadratic"><input type="checkbox" checked><span>Toplotna pumpa</span><span class="sporedno">+6.200 €</span></label><label class="kvadratic"><input type="checkbox"><span>Spoljne žaluzine</span><span class="sporedno">+3.400 €</span></label></div></div></section>
+<section><h2>Polje</h2><div class="p dvije"><label class="polje">Mjesto<input placeholder="Žabljak, Kolašin, Bar…"><span class="jav">Zbog dostave i snijega na krovu.</span></label><label class="polje">Mjesto<input value="Kolašin"><span class="jav">popunjeno</span></label><label class="polje">Telefon ili mejl<input value="067 12" aria-invalid="true"><span class="jav">Provjeri broj ili mejl, nešto nedostaje.</span></label></div></section>
+<section><h2>Poruke</h2><div class="p"><div><p class="poruka">Nijedna kuća ne ispunjava sve uslove. <button class="veza">Vrati sve kuće</button></p><small>prazno</small></div><div><p class="poruka greska">Upit nije poslat jer je veza prekinuta. Sve što si upisao je ostalo ovdje.</p><small>greška</small></div><div style="width:100%"><div class="kostur" style="height:84px"></div><small>učitavanje: mjesto slike u boji stranice, bez vrteške</small></div></div></section>
+<section><h2>Asistent</h2><div class="p"><button class="dugme" data-pitaj>Otvori asistenta</button><small>Stanja: predložena pitanja, traži odgovor, odgovor sa vezom, „ne znam“ sa vezom ka upitu, prekinuta veza (upiši „greška“).</small></div></section>
+</main>
+<footer class="podnozje"></footer>
+<script src="kuce.js"></script><script src="izbor.js"></script><script src="zajednicko.js"></script>
+<script>
+const B = [['tinta', 'tekst'], ['tinta-2', 'sporedni tekst'], ['papir', 'podloga'], ['papir-2', 'izabran red'], ['linija', 'linija reda'], ['ivica', 'ivica polja'], ['svjetlo', 'tekst na snimku'], ['noc', 'tamna podloga'], ['vatra', 'izabrano'], ['vatra-t', 'izabrano na papiru'], ['greska', 'greška']], c = getComputedStyle(document.documentElement)
+document.getElementById('boje').innerHTML = B.map(([k, t]) => `<div><i style="background:var(--${k})${/papir$|svjetlo/.test(k) ? ';box-shadow:inset 0 0 0 1px var(--linija)' : ''}"></i><b>${c.getPropertyValue('--' + k).trim()}</b><span class="sporedno">${t}</span></div>`).join('')
+document.getElementById('kt').innerHTML = KUCE.slice(3, 6).map(k => KARTA(k)).join('')
+document.getElementById('uz').innerHTML = OPCIJE.fasada.od.map((o, i) => `<label><input type="radio" name="u"${i ? '' : ' checked'}><i style="--u:url(slike/u/fasada_${o[0]}.webp)"></i><b>${o[1]}</b>${o[2] ? (o[2] > 0 ? '+' : '−') + U.eur(Math.abs(o[2])) : 'u cijeni'}</label>`).join('')
+document.getElementById('uz').querySelectorAll('i').forEach((i, n) => { i.style.setProperty('--u', `url(${new URL('slike/u/fasada_' + OPCIJE.fasada.od[n][0] + '.webp', location)})`) })
+</script>
+</body>
+</html>

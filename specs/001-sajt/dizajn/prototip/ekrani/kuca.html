@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuća | Ognjište</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../tokeni.css"><link rel="stylesheet" href="dijelovi.css">
+<style>
+.glavna{height:min(calc(100svh - 76px - 132px),calc(100vw/1.5));min-height:420px;overflow:hidden;background:var(--papir-2)}.glavna img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.uvod-k{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px clamp(28px,4vw,72px);align-items:center;padding:28px var(--rub);border-bottom:1px solid var(--linija)}
+.uvod-k h1{font-size:clamp(40px,4.6vw,72px)}.uvod-k p{font-size:var(--t-uvod);max-width:34em}
+.dio{padding:clamp(72px,8vw,124px) var(--rub)}
+.dva{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px clamp(40px,7vw,120px)}
+.veliko{font-size:clamp(56px,7vw,112px);font-weight:600;letter-spacing:-.05em;line-height:.95;margin:16px 0 14px;font-variant-numeric:proportional-nums}
+.dva .dugme{margin-top:26px}
+.stavke li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--linija);font-size:var(--t-uvod)}.stavke li:first-child{border-top:1px solid var(--tinta)}
+.stavke span:last-child{font-weight:600;white-space:nowrap}.stavke .nema{color:var(--tinta-2)}.stavke .nema span:last-child{font-weight:450}
+.velicina{padding-top:0;overflow:hidden}
+.niz{display:flex;align-items:end;justify-content:space-between;gap:clamp(10px,2vw,40px);margin-top:44px;border-bottom:1px solid var(--tinta)}
+.niz a{display:grid;justify-items:center;gap:0;flex:0 1 auto;opacity:.62;transition:opacity var(--brzo) ease}.niz a:hover,.niz a:focus-visible,.niz .ova{opacity:1}
+.niz img{width:calc(var(--w)*var(--z)*1px);height:auto}
+.imena{display:flex;justify-content:space-between;gap:12px;margin-top:12px}.imena a{min-height:44px}.imena b{display:block;font-weight:600;font-size:var(--t-uvod)}.imena span{color:var(--tinta-2);font-size:15px}
+@media (max-width:760px){.dva{grid-template-columns:minmax(0,1fr)}.glavna{height:auto;min-height:0;aspect-ratio:4/3}.uvod-k{grid-template-columns:1fr;gap:12px;padding:22px var(--rub) 28px}.uvod-k .dugme{margin-top:8px}.niz a:nth-child(n+4){display:none}.imena a:nth-child(n+4){display:none}}
+</style>
+</head>
+<body>
+<header class="vrh ravno"></header>
+<main id="m"></main>
+<footer class="podnozje"></footer>
+<script src="../pravci/slike/mjere.js"></script><script src="kuce.js"></script><script src="izbor.js"></script>
+<script>
+const $ = (s, e = document) => e.querySelector(s), trazi = new URLSearchParams(location.search).get('id') || 'vikend-32', k = KUCE.find(k => k.slug === trazi || k.id === trazi), id = k?.id
+if (!k) { $('#m').innerHTML = '<section class="dio" style="padding-top:160px;min-height:70svh"><h1>Te kuće nema</h1><p style="margin:18px 0 26px;font-size:18px">Link je star ili je pogrešno prepisan.</p><a class="dugme" href="pocetna.html#kuce">Vidi svih 12 kuća</a></section>' } else {
+  if (id === 'suton') location.replace('panorama-100.html'); if (Izbor.daj().kuca !== id) Izbor.stavi({ kuca: id })
+  document.title = `${k.ime}, ${k.m2} m² | Ognjište`
+  /* četiri kuće u istoj razmjeri: ova, najbliža manja i veća, i Panorama 100 */
+  const po = [...KUCE].sort((a, b) => a.m2 - b.m2), j = po.indexOf(k), niz = [...new Set([po[Math.max(0, j - 1)], k, po[Math.min(11, j + 1)], KUCE[8], po[Math.max(0, j - 3)], po[Math.min(11, j + 3)]])].slice(0, 4).sort((a, b) => a.m2 - b.m2)
+  const mini = x => { const m = MJERE.mini[x.id]; return [m[0], `<img src="../pravci/slike/s/${x.id}.webp" alt="">`, m] }
+  $('#m').innerHTML = `<div class="glavna"><img src="../pravci/slike/p/${k.id}.webp" alt="Kuća ${k.ime}" fetchpriority="high"></div><section class="uvod-k"><h1>${k.ime}</h1><p>${k.opis}</p><a class="dugme" href="upit.html">Pošalji upit za ovu kuću</a></section>
+  <section class="dio dva"><div><h2>Cijena</h2><form id="faza" style="margin-top:20px"><fieldset class="izbor krupno"><legend class="skriveno">Faza gradnje</legend><label><input type="radio" name="f" value="siva"><span>Siva faza</span></label><label><input type="radio" name="f" value="kljuc"><span>Ključ u ruke</span></label></fieldset></form><p class="veliko" id="iznos"></p><p class="sporedno">Primjer cijene. Tačan iznos dobijaš kad znamo gdje se gradi.</p></div><ul class="stavke" id="stavke"></ul></section>
+  <section class="dio dva" style="padding-top:0"><h2>Mjere i podaci</h2><ul class="stavke"><li><span>Tip</span><span>${k.tip}</span></li><li><span>Korisna površina</span><span>${k.m2} m²</span></li><li><span>Spavaće sobe</span><span>${k.sobe}</span></li><li><span>Spoljne mjere</span><span>${k.krila || `${U.br(k.duz)} × ${U.br(k.sir)} m`}</span></li></ul></section>
+  <section class="dio velicina"><h2>Kolika je</h2><p class="sporedno" style="margin-top:14px;font-size:18px">Sve četiri su prikazane u istoj razmjeri.</p><div class="niz">${niz.map(x => `<a href="${kucaVeza(x.id)}" class="${x === k ? 'ova' : ''}" style="--w:${MJERE.mini[x.id][0]}" aria-label="${x.ime}, ${x.m2} m²"><img src="slike/v/${x.id}.webp" alt="" loading="lazy"></a>`).join('')}</div><div class="imena">${niz.map(x => `<a href="${kucaVeza(x.id)}"><b>${x.ime}</b><span>${x.m2} m²</span></a>`).join('')}</div></section>
+  <section class="dio" style="padding-top:0"><h2 style="margin-bottom:clamp(24px,3vw,40px)">Slične kuće</h2><div class="karte">${slicne(id).map(x => KARTA(x)).join('')}</div></section>`
+  const razm = () => { const n = $('.niz'), v = [...n.children].filter(a => a.offsetParent), z = v.reduce((a, x) => a + +x.style.getPropertyValue('--w'), 0); n.style.setProperty('--z', Math.min(1.4, (n.clientWidth - 24 * (v.length - 1)) / z)) }; razm(); addEventListener('resize', razm)
+  const f = $('#faza'); f.elements.f.value = Izbor.daj().faza; const r = () => { const s = f.elements.f.value === 'siva', q = s ? 1 : 2; $('#iznos').textContent = U.eur(s ? k.siva : k.kljuc); $('#stavke').innerHTML = FAZE.map(x => `<li class="${x[q] === 1 ? '' : 'nema'}"><span>${x[0]}</span><span>${x[q] === 1 ? 'uključeno' : x[q] || 'nije uključeno'}</span></li>`).join('') }; f.addEventListener('change', () => { Izbor.stavi({ faza: f.elements.f.value }); r() }); r()
+}
+</script>
+<script src="zajednicko.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panorama 100, 100 m² | Ognjište</title>
+<meta name="description" content="Obiđi kuću Panorama 100 spolja i iznutra, vidi slojeve zida i osnovu, izaberi boje i odmah vidi okvirnu cijenu.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../tokeni.css"><link rel="stylesheet" href="dijelovi.css"><link rel="stylesheet" href="suton.css">
+</head>
+<body>
+<header class="vrh"></header>
+<main>
+<section class="pozornica" id="pozornica" aria-label="Kuća Panorama 100">
+  <div class="pogled vidi" id="p-spolja">
+    <div id="scena">
+      <picture><source media="(max-aspect-ratio:79/100)" srcset="../proba/mediji/k_m_000_d.webp"><img class="prva" src="../proba/mediji/k_000_d.webp" alt="" fetchpriority="high" draggable="false"></picture>
+      <canvas aria-label="Kuća Panorama 100. Povuci da je obiđeš." role="img" tabindex="0"></canvas>
+    </div>
+    <p class="uputa nema">Povuci da obiđeš kuću</p>
+    <div class="zum samo-spolja"><button aria-label="Približi" data-zum=".18">+</button><button aria-label="Udalji" data-zum="-.18">−</button></div>
+    <div class="stanje samo-unutra" aria-live="polite"></div>
+    <div class="natpisi">
+      <div class="samo-spolja"><h1>Panorama 100</h1><p>100 m², dvije spavaće sobe, 15 × 7,6 m</p></div>
+      <span class="samo-unutra"></span>
+      <label class="klizac"><span>Doba dana</span><output id="doba-t">17:10</output><input id="doba" type="range" min="0" max="1" step="0.001" value="0" aria-label="Doba dana"></label>
+      <button class="dugme svijetlo ulaz samo-spolja" disabled>Uđi u kuću</button><button class="dugme svijetlo samo-unutra" id="napolje">Izađi</button>
+    </div>
+    <p class="greska" hidden>Ovaj uređaj ne može da okreće kuću uživo. Ostale poglede možeš da koristiš.</p>
+  </div>
+
+  <div class="pogled" id="p-presjek">
+    <div class="presjek-slika"><div id="kuca-s"><canvas role="img" aria-label="Kuća se sklapa iz dijelova"></canvas></div><div id="zid-s" class="vidi"><canvas role="img" aria-label="Zid rastavljen na osam slojeva"></canvas><div class="crta" hidden><b></b></div></div></div>
+    <label class="klizac povlaci"><span id="pov-t">Rastavi zid</span><input id="povuci" type="range" min="0" max="1" step="0.001" value="1" aria-label="Rastavi ili sastavi"></label>
+    <div class="bocno"><fieldset class="izbor krupno" id="sta"><legend class="skriveno">Šta gledaš</legend><label><input type="radio" name="sta" value="zid" checked><span>Zid</span></label><label><input type="radio" name="sta" value="kuca"><span>Cijela kuća</span></label></fieldset><h2 id="sl-n"></h2><p class="sporedno" id="sl-p"></p><div class="slojevi" id="slojevi"></div></div>
+  </div>
+
+  <div class="pogled" id="p-osnova">
+    <div class="crtez" id="crtez"><img src="../pravci/slike/e/o_suton_a.webp" alt="Osnova: dnevna soba sa kuhinjom lijevo, dvije spavaće sobe dolje desno, ulaz, kupatilo i ostava gore desno"></div>
+    <div class="bocno"><h2>Osnova</h2><p class="sporedno">Presjek istog modela kroz koji možeš da prođeš.</p><div class="sobe" id="sobe"></div><button class="dugme" data-idi="unutra">Uđi u dnevnu sobu</button></div>
+  </div>
+
+  <div class="pogled" id="p-uredi">
+    <div class="kuca-boje"><div class="slojevi-k" id="boje" role="img" aria-label="Kuća u izabranim bojama"></div><div class="soba-k" id="soba-k" role="img" aria-label="Trpeza sa izabranim podom"></div><p class="na-slici" aria-hidden="true"><b data-raspon></b> <span data-faza></span></p></div>
+    <form class="uredi" id="uredi"></form>
+  </div>
+
+  <nav class="traka" aria-label="Pogledi na kuću"><ul>
+    <li><button data-idi="spolja" aria-current="true">Spolja</button></li><li><button data-idi="presjek">Presjek</button></li><li><button data-idi="osnova">Osnova</button></li><li><button data-idi="unutra">Unutra</button></li><li><button data-idi="uredi">Uredi</button></li></ul>
+    <a class="iznos" href="#cijena"><b data-raspon></b><span data-faza></span></a></nav>
+</section>
+
+<section class="dio cijena" id="cijena">
+  <div><h2>Šta dobijaš</h2><form id="faza"><fieldset class="izbor krupno"><legend class="skriveno">Faza gradnje</legend><label><input type="radio" name="f" value="siva"><span>Siva faza</span></label><label><input type="radio" name="f" value="kljuc"><span>Ključ u ruke</span></label></fieldset></form>
+    <p class="veliko" data-raspon></p><p class="sporedno">Okvirno, sa bojama i dodacima koje biraš. Cijene su primjer, a tačan iznos zavisi od placa.</p><a class="dugme" href="upit.html">Pošalji upit za ovu kuću</a></div>
+  <ul class="stavke" id="stavke"></ul>
+</section>
+<section class="dio podaci"><h2>Mjere i podaci</h2><ul class="stavke">
+  <li><span>Korisna površina</span><span>99,7 m²</span></li><li><span>Spoljne mjere</span><span>15,0 × 7,6 m</span></li><li><span>Visina dnevne sobe</span><span>preko 5 m</span></li><li><span>Najmanji plac u ravnici</span><span>oko 400 m²</span></li><li><span>Debljina zida</span><span>46 cm</span></li><li><span>Montaža na placu</span><span>oko 2 sedmice</span></li></ul></section>
+<section class="dio slicne"><h2>Slične kuće</h2><div class="karte" id="slicne"></div></section>
+</main>
+<footer class="podnozje"></footer>
+
+<script src="../pravci/slike/mjere.js"></script><script src="kuce.js"></script><script src="slike/zid.js"></script><script src="izbor.js"></script><script src="zajednicko.js"></script>
+<script>document.getElementById("slicne").innerHTML = slicne("suton").map(k => KARTA(k)).join("")</script>
+<script src="suton.js"></script>
+<script type="module" src="scena.js"></script>
+</body>
+</html>

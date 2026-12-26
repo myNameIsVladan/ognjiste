@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ognjište, montažne kuće</title>
+<meta name="description" content="Dvanaest montažnih kuća od 32 do 160 m², sa cijenama za sivu fazu i ključ u ruke.">
+<meta name="theme-color" content="#b9c5cf">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../tokeni.css"><link rel="stylesheet" href="dijelovi.css"><link rel="stylesheet" href="pocetna.css">
+</head>
+<body>
+<header class="vrh"></header>
+
+<main>
+<section class="uvod" aria-label="Uvod">
+  <div class="okvir" id="okvir"><picture><source media="(max-width:760px)" srcset="../pravci/slike/l/suton-p.webp"><img src="../pravci/slike/l/suton.webp" alt="Montažna kuća Panorama 100 na livadi" fetchpriority="high"></picture></div>
+  <button class="preskoci" id="preskoci" hidden>Preskoči</button>
+  <div class="tekst"><div><h1>Montažne kuće od 32 do 160 m²</h1><p>Dvanaest modela, od vikendice do kuće na sprat. Cijena piše uz svaku kuću.</p></div>
+    <div class="radnje"><a class="dugme svijetlo" href="#kuce">Pogledaj kuće</a><a class="dugme obod" href="upit.html">Pošalji upit</a></div></div>
+</section>
+
+<section class="ponuda" id="kuce">
+  <div class="zaglavlje"><h2>Kuće i cijene</h2><p class="broj" id="broj" aria-live="polite"></p></div>
+  <form class="filteri" id="filteri"></form>
+  <div class="karte" id="karte"></div>
+  <p class="napomena">Cijene su primjer za demo sajt. Tačan iznos zavisi od placa i dobijaš ga u ponudi.</p>
+</section>
+
+<section class="unutra" id="unutra">
+  <div class="ljepljivo">
+    <figure><img src="../pravci/slike/e/trpeza.webp" alt="Trpeza i kuhinja kuće Panorama 100 po danu, sunce pada na zid" loading="lazy"><figcaption><h2>Panorama 100 iznutra</h2><p>Sunce ulazi kroz stakleni zabat i stiže do kuhinje. Trpeza, terasa i livada su u jednom pogledu.</p></figcaption></figure>
+    <figure id="vece"><img src="../pravci/slike/e/dnevna.webp" alt="Dnevna soba kuće Panorama 100 uveče, sa pogledom na brda" loading="lazy" style="object-position:38% 50%"><figcaption><h2>Ista kuća uveče</h2><p>Vatra i lampe preuzimaju sobu. Plafon prati krov, pa je u sredini visoka preko pet metara.</p><a class="dugme svijetlo" style="margin-top:22px" href="panorama-100.html#unutra">Uđi u kuću</a></figcaption></figure>
+  </div>
+</section>
+
+<section class="zid" id="zid">
+  <div class="ljepljivo"><canvas id="zid-p" role="img" aria-label="Zid kuće razdvojen na osam slojeva"></canvas><div class="rijec"><h2>Šta je u zidu</h2><p>Zid ima 46 cm i na plac stiže gotov, sa izolacijom, folijom i fasadom.</p><p class="sad" id="zid-t" aria-live="off"></p><a class="veza" href="panorama-100.html#presjek">Pogledaj sloj po sloj</a></div></div>
+</section>
+
+<section class="placu" id="placu">
+  <img src="slike/plac.webp" alt="Prazan plac" loading="lazy"><img class="s" src="slike/plac_sa.webp" alt="Isti plac sa kućom Panorama 100" loading="lazy">
+  <input type="range" min="0" max="100" step=".5" value="50" aria-label="Plac bez kuće i sa kućom"><div class="crta-p" aria-hidden="true"></div>
+  <div class="rijec"><div><h2>Kuća na tvom placu</h2><p>Dodaj fotografiju placa i vidi kuću Panorama 100 na njemu, u tačnoj veličini.</p></div><a class="dugme svijetlo" href="plac.html">Dodaj fotografiju</a></div>
+</section>
+
+<section class="upit" id="upit">
+  <picture><source media="(max-width:760px)" srcset="../pravci/slike/l/ponoc-p.webp"><img src="../pravci/slike/l/ponoc.webp" alt="" loading="lazy"></picture>
+  <form id="forma" class="na-noci"><h2>Reci nam gdje gradiš</h2>
+    <div class="polja"><fieldset class="izbor"><legend>Plac</legend><label><input type="radio" name="plac" value="Imam plac" checked><span>Imam plac</span></label><label><input type="radio" name="plac" value="Tražim plac"><span>Tražim plac</span></label><label><input type="radio" name="plac" value="Još ne znam"><span>Još ne znam</span></label></fieldset>
+      <div class="unos"><label>Mjesto<input name="mjesto" placeholder="Žabljak, Kolašin, Bar…" autocomplete="off"></label><button class="dugme svijetlo">Nastavi</button></div></div></form>
+</section>
+</main>
+<footer class="podnozje"></footer>
+
+<script src="kuce.js"></script>
+<script src="slike/zid.js"></script><script src="izbor.js"></script><script src="zajednicko.js"></script>
+<script>
+const $ = (s, e = document) => e.querySelector(s), miran = matchMedia('(prefers-reduced-motion:reduce)').matches
+
+/* uvod: kuća se jednom sastavi, pa ostaje obična fotografija */
+{
+  const dir = matchMedia('(max-width:760px)').matches ? '-p' : '', u = '../pravci/slike/c/sklapanje' + dir, dug = $('#preskoci')
+  if (!miran && !location.hash && scrollY < 40) {
+    const v = document.createElement('video'); Object.assign(v, { muted: true, playsInline: true, autoplay: true, src: u + '.mp4', poster: u + '.webp' }); v.setAttribute('aria-hidden', 'true'); $('#okvir').append(v); dug.hidden = false
+    let kraj = () => { kraj = () => {}; dug.hidden = true; v.style.opacity = 0; setTimeout(() => v.remove(), 260) }
+    v.addEventListener('ended', () => kraj()); v.addEventListener('error', () => kraj()); dug.onclick = () => kraj(); setTimeout(() => { if (v.currentTime < .05) kraj() }, 4000)
+  }
+}
+
+/* ponuda: kartice, filteri i redoslijed */
+{
+  const karte = $('#karte'), f = $('#filteri'); f.innerHTML = FILTERI + `<label class="redoslijed"><span>Poredaj</span><select name="red"><option value="m2">Od najmanje</option><option value="-m2">Od najveće</option><option value="kljuc">Od najjeftinije</option><option value="-kljuc">Od najskuplje</option></select></label>`
+  let bilo = ''
+  filteri(f, (v, s, klizi) => {
+    const r = f.elements.red.value, k = r.replace('-', ''), z = r[0] === '-' ? -1 : 1; v = [...v].sort((a, b) => z * (a[k] - b[k])); $('#broj').textContent = v.length === KUCE.length ? KUCE.length + ' kuća' : U.kuca(v.length) + ' od ' + KUCE.length
+    const sad = v.map(x => x.id).join(); if (sad === bilo && karte.children.length) return; const prvi = !karte.children.length; bilo = sad
+    const crtaj = () => { karte.innerHTML = v.length ? v.map(x => KARTA(x)).join('') : '<p class="prazno">Nijedna kuća ne ispunjava sve uslove. <button type="reset" form="filteri">Vrati sve kuće</button></p>' }
+    !prvi && !klizi && document.startViewTransition && !miran ? document.startViewTransition(crtaj).ready.catch(() => {}) : crtaj()
+  })
+}
+
+/* unutra: zid prelazi preko sobe kako listaš */
+{ const s = $('#unutra'), v = $('#vece'); let ceka = false; const r = () => { ceka = false; const b = s.getBoundingClientRect(), p = Math.max(0, Math.min(1, (-b.top - innerHeight * .25) / (b.height - innerHeight * 1.6))); v.style.clipPath = `inset(0 0 0 ${(1 - p) * 100}%)` }; addEventListener('scroll', () => { if (!ceka) { ceka = true; requestAnimationFrame(r) } }, { passive: true }); r() }
+
+/* zid: skrol ga rastavlja, a pored piše koji sloj se upravo odvojio */
+{ const ZS = [['Drvena fasada', 'Štiti od kiše i sunca, a daske se mijenjaju jedna po jedna.'], ['Vazdušni sloj', 'Prostor kroz koji vlaga izlazi iz zida.'], ['Folija za vjetar', 'Zaustavlja vjetar i vodu, a propušta paru.'], ['Drvena vlakna', 'Izolacija preko stubova, da ne provode hladnoću.'], ['Konstrukcija i vuna', 'Dvadeset centimetara vune između stubova od smreke.'], ['Nosiva ploča', 'Drži zid pravim i ne pušta topao vazduh napolje.'], ['Prostor za instalacije', 'Struja i voda idu ovuda, bez bušenja konstrukcije.'], ['Unutrašnja obloga', 'Dvije ploče gipsa, spremne za boju.']]
+  const s = $('#zid'), p = $('#zid-p'), c = p.getContext('2d'), sl = []; let f = 0, ceka = false, pocelo = false
+  const crtaj = () => { const m = sl[f] || sl.findLast?.(Boolean); if (!m) return; const d = Math.min(2, devicePixelRatio), w = p.clientWidth * d, h = p.clientHeight * d; if (p.width !== Math.round(w)) p.width = w; if (p.height !== Math.round(h)) p.height = h; const k = Math.min(w / m.width, h / m.height); c.clearRect(0, 0, w, h); c.drawImage(m, (w - m.width * k) / 2, (h - m.height * k) / 2, m.width * k, m.height * k) }
+  const r = () => { ceka = false; const b = s.getBoundingClientRect(), q = miran ? 1 : Math.max(0, Math.min(1, -b.top / (b.height - innerHeight) / .9)); f = Math.round(q * 23); const i = Math.min(7, Math.floor(q * 7.99)); $('#zid-t').innerHTML = `${ZS[i][0]}<span>${ZS[i][1]}</span>`; crtaj() }
+  new IntersectionObserver((e, o) => { if (!e[0].isIntersecting || pocelo) return; pocelo = true; o.disconnect(); for (let i = 0; i < 24; i++) { const m = new Image(); m.src = `slike/zid/${String(i).padStart(2, '0')}.webp`; m.decode().then(() => { sl[i] = m; crtaj() }).catch(() => {}) } }, { rootMargin: '900px' }).observe(s)
+  addEventListener('scroll', () => { if (!ceka) { ceka = true; requestAnimationFrame(r) } }, { passive: true }); new ResizeObserver(crtaj).observe(p); r() }
+$('#placu input').addEventListener('input', e => $('#placu').style.setProperty('--x', 100 - e.target.value + '%'))
+$('#forma').addEventListener('submit', e => { e.preventDefault(); const f = e.target, u = JSON.parse(sessionStorage.upit || '{}'); u.plac = f.elements.plac.value; u.mjesto = f.elements.mjesto.value; sessionStorage.upit = JSON.stringify(u); location.href = 'upit.html' })
+</script>
+</body>
+</html>

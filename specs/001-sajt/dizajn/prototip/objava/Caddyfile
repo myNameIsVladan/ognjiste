@@ -1,0 +1,21 @@
+# Mali server unutar kontejnera. Javni Caddy ispred njega drži sertifikat i zaglavlja.
+{
+	admin off
+	auto_https off
+}
+:80 {
+	root * /podaci/sajt
+	@gz path *.gz
+	respond @gz 404
+	@mediji path *.webp *.jpg *.woff2 *.u16
+	header @mediji Cache-Control "public, max-age=86400"
+	@ostalo not path *.webp *.jpg *.woff2 *.u16
+	header @ostalo Cache-Control "no-cache"
+	file_server {
+		precompressed gzip
+	}
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}

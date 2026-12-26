@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuća na tvom placu | Ognjište</title>
+<meta name="description" content="Dodaj fotografiju placa i vidi kuću Panorama 100 na njemu, u tačnoj veličini.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../tokeni.css"><link rel="stylesheet" href="dijelovi.css">
+<style>
+.plac{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 380px;height:100svh;min-height:640px;background:var(--papir)}
+.kadar{position:relative;display:grid;place-items:center;overflow:hidden;background:var(--noc);min-width:0}
+.foto{position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.foto:active{cursor:grabbing}
+.foto>img{width:100%;height:100%}
+.suton{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 17%);mask:linear-gradient(90deg,transparent,#000 17%)}
+.suton img{width:100%}
+.hor{position:absolute;left:0;right:0;height:44px;margin-top:-22px;cursor:ns-resize;touch-action:none;color:var(--svjetlo)}
+.hor::before{content:"";position:absolute;inset:21px 0 auto;height:2px;background:var(--svjetlo);box-shadow:0 0 0 1px rgb(18 23 28/.35)}
+.hor b{position:absolute;left:calc(var(--l,0px) + var(--rub));bottom:28px;font-weight:600;background:var(--noc);padding:5px 11px;font-size:15px}
+.foto.gotovo .hor{opacity:0}.foto .hor:focus-visible,.foto .hor.radi{opacity:1}
+.alat{padding:100px 30px 30px;overflow-y:auto;display:grid;gap:24px;align-content:start}
+.alat h1{font-size:40px}
+.alat .dva{display:grid;gap:10px}
+.baci{position:relative;display:grid;gap:6px;padding:22px;border:1.5px dashed var(--ivica);cursor:pointer;transition:background-color var(--brzo) ease}
+.baci input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.baci b{font-weight:600;font-size:var(--t-uvod)}
+.baci.iznad,.baci:hover{background:var(--papir-2)}.baci:has(:focus-visible){outline:2px solid var(--tinta);outline-offset:3px}
+@media (max-width:760px){
+  .plac{grid-template-columns:1fr;height:auto}.kadar{height:auto;min-height:0;padding-top:0}
+  .alat{padding:22px var(--rub) 40px}.alat h1{font-size:34px}
+}
+
+@media (max-width:760px){.kadar{margin-top:64px;top:0;min-height:0}}
+</style>
+</head>
+<body>
+<header class="vrh puna"></header>
+<main class="plac">
+  <div class="kadar" id="kadar"><div class="foto" id="foto"><img id="slika" alt="Fotografija placa"><div class="suton" id="suton"><img src="slike/isjecak.webp" alt="Kuća Panorama 100" draggable="false"></div><div class="hor" id="hor" role="slider" tabindex="0" aria-label="Horizont" aria-valuemin="15" aria-valuemax="80"><b>Povuci na horizont</b></div></div></div>
+  <div class="alat">
+    <div><h1>Kuća na tvom placu</h1><p class="sporedno" style="margin-top:12px">Slikaj plac sa mjesta odakle bi gledao kuću, držeći telefon u visini očiju.</p></div>
+    <label class="baci" id="baci"><input type="file" accept="image/*" id="fajl"><b>Dodaj fotografiju</b><span class="sporedno" id="ime-f">Sada gledaš primjer. Slika ostaje na tvom uređaju.</span></label>
+    <p class="poruka greska" id="losa" role="alert" hidden></p>
+    <label class="klizac"><span>Udaljenost kuće</span><output id="d-t"></output><input type="range" id="d" min="0" max="1" step=".002" value=".31"></label>
+    <label class="klizac"><span>Svjetlo</span><output id="s-t"></output><input type="range" id="s" min="-1" max="1" step=".02" value="0"></label>
+    <label class="kvadratic"><input type="checkbox" id="okreni"><span>Sunce sa druge strane</span></label>
+    <div class="dva"><button class="dugme" id="sacuvaj">Sačuvaj sliku</button><a class="veza" href="upit.html">Pošalji upit za ovaj plac</a></div>
+  </div>
+</main>
+<footer class="podnozje"></footer>
+<script src="kuce.js"></script><script src="izbor.js"></script><script src="zajednicko.js"></script>
+<script>
+const $ = s => document.querySelector(s), foto = $('#foto'), sl = $('#slika'), kuca = $('#suton'), hor = $('#hor'), kadar = $('#kadar')
+/* Isječak 1600 × 1000 snimljen je sa 36 m, iz visine 1,95 m. HI: gdje je na njemu horizont. Kad se poklopi sa horizontom fotografije, kuća na svakoj udaljenosti stoji tačno na tlu. */
+const HI = .6329, DALJ = 36, OMJER = 1600 / 1000, stanje = { x: .57, h: .5, y: 0, d: .31, s: 0, lice: 1 }
+const daljina = () => 22 * Math.pow(90 / 22, stanje.d)
+function slozi() {
+  const o = sl.naturalWidth / sl.naturalHeight || 1.5; kadar.style.height = innerWidth > 760 ? '' : Math.round(Math.min(innerHeight * .56, innerWidth / o)) + 'px'; const K = kadar.getBoundingClientRect(), k = innerWidth > 760 ? Math.max(K.width / o, K.height) : Math.min(K.width / o, K.height), W = Math.round(k * o), H = Math.round(k); foto.style.width = W + 'px'; foto.style.height = H + 'px'
+  /* fotografija telefona ima vidno polje oko 65° po dužoj strani, isječak 39,6° */
+  const vf = Math.max(W, H) / (2 * Math.tan(32.5 * Math.PI / 180)), vi = 1600 / (2 * Math.tan(19.8 * Math.PI / 180)), m = vf / vi * DALJ / daljina(), w = 1600 * m
+  kuca.style.width = w + 'px'; kuca.style.transform = `translate(${stanje.x * W - w * (stanje.lice > 0 ? .5 : -.5)}px,${(stanje.h + stanje.y) * H - w / OMJER * HI}px) scaleX(${stanje.lice})`
+  kuca.style.filter = `brightness(${(1 + stanje.s * .38).toFixed(3)}) saturate(${(1 + stanje.s * .12).toFixed(3)}) sepia(${(Math.max(0, stanje.s) * .12).toFixed(3)})`
+  foto.style.setProperty('--l', Math.max(0, (W - K.width) / 2) + 'px'); $('#d').value = stanje.d; hor.style.top = stanje.h * 100 + '%'; hor.setAttribute('aria-valuenow', Math.round(stanje.h * 100)); $('#d-t').textContent = Math.round(daljina()) + ' m'; $('#s-t').textContent = stanje.s < -.15 ? 'tmurno' : stanje.s > .15 ? 'jako sunce' : 'kao na slici'; $('#d').style.setProperty('--p', stanje.d * 100 + '%'); $('#s').style.setProperty('--p', (stanje.s + 1) * 50 + '%')
+}
+const primjer = () => { Object.assign(stanje, { x: .57, h: .5, y: 0, d: .31 }); sl.src = 'slike/plac.webp'; foto.classList.add('gotovo') }
+sl.onload = slozi; primjer(); new ResizeObserver(slozi).observe(kadar)
+let v = null; foto.addEventListener('pointerdown', e => { const h = e.target.closest('.hor'); v = { h: !!h, x: e.clientX, y: e.clientY, x0: stanje.x, y0: stanje.y, h0: stanje.h }; (h || foto).setPointerCapture(e.pointerId); if (h) h.classList.add('radi') })
+foto.addEventListener('pointermove', e => { if (!v) return; if (v.h) stanje.h = Math.max(.15, Math.min(.8, v.h0 + (e.clientY - v.y) / foto.clientHeight)); else { stanje.x = Math.max(-.1, Math.min(1.1, v.x0 + (e.clientX - v.x) / foto.clientWidth)); stanje.y = Math.max(-.12, Math.min(.2, v.y0 + (e.clientY - v.y) / foto.clientHeight)) } slozi() })
+for (const d of ['pointerup', 'pointercancel']) foto.addEventListener(d, () => { if (v?.h) foto.classList.add('gotovo'); hor.classList.remove('radi'); v = null })
+hor.addEventListener('keydown', e => { const s = { ArrowUp: -.005, ArrowDown: .005 }[e.key]; if (s) { e.preventDefault(); stanje.h = Math.max(.15, Math.min(.8, stanje.h + s)); slozi() } })
+$('#d').oninput = e => { stanje.d = +e.target.value; slozi() }; $('#s').oninput = e => { stanje.s = +e.target.value; slozi() }; $('#okreni').onchange = e => { stanje.lice = e.target.checked ? -1 : 1; slozi() }
+const greska = t => { $('#losa').hidden = !t; $('#losa').textContent = t || '' }
+async function uzmi(f) { if (!f) return; greska(''); if (!f.type.startsWith('image/')) return greska('Ovo nije fotografija. Izaberi sliku iz galerije.'); const u = URL.createObjectURL(f), t = new Image(); t.src = u; try { await t.decode() } catch { return greska('Ova slika ne može da se otvori. Sačuvaj je kao JPG pa probaj ponovo.') } if (t.naturalWidth < 900) greska('Slika je mala, pa će biti mutna. Bolja je original sa telefona.'); Object.assign(stanje, { x: .5, h: .5, d: .42 }); $('#d').value = .42; foto.classList.remove('gotovo'); sl.src = u; $('#ime-f').textContent = 'Povuci liniju na horizont, pa kuću na mjesto. Na kosom terenu je spusti ili podigni.' }
+$('#fajl').onchange = e => uzmi(e.target.files[0]); for (const d of ['dragover', 'dragleave', 'drop']) document.addEventListener(d, e => { e.preventDefault(); $('#baci').classList.toggle('iznad', d === 'dragover'); if (d === 'drop') uzmi(e.dataTransfer.files[0]) })
+$('#sacuvaj').onclick = async e => { const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); const W = foto.clientWidth, z = Math.min(sl.naturalWidth, 2400) / W, p = Object.assign(document.createElement('canvas'), { width: W * z, height: foto.clientHeight * z }), c = p.getContext('2d'), ki = kuca.firstElementChild, kw = kuca.clientWidth * z, kh = kw / OMJER
+  c.drawImage(sl, 0, 0, p.width, p.height); const t = Object.assign(document.createElement('canvas'), { width: kw, height: kh }), q = t.getContext('2d'); q.drawImage(ki, 0, 0, kw, kh); q.globalCompositeOperation = 'destination-in'; const g = q.createLinearGradient(0, 0, kw * .17, 0); g.addColorStop(0, 'transparent'); g.addColorStop(1, '#000'); q.fillStyle = g; q.fillRect(0, 0, kw, kh)
+  c.filter = kuca.style.filter; c.translate(stanje.x * p.width, (stanje.h + stanje.y) * p.height - kh * HI); c.scale(stanje.lice, 1); c.drawImage(t, -kw / 2, 0); const bl = await new Promise(r => p.toBlob(r, 'image/jpeg', .9)); Object.assign(document.createElement('a'), { href: URL.createObjectURL(bl), download: 'kuca-na-placu.jpg' }).click(); b.removeAttribute('aria-busy') }
+</script>
+</body>
+</html>

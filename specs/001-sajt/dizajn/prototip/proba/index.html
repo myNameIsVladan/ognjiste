@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suton, montažna kuća 100 m² | Ognjište</title>
+<meta name="description" content="Obiđi kuću Suton spolja i iznutra, danju i uveče.">
+<meta name="theme-color" content="#17130f">
+<link rel="icon" href="data:,">
+<link rel="preload" href="pismo/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Instrument Sans";src:url(pismo/instrument-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:"Instrument Sans";src:url(pismo/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--krem:#f4efe6;--ugalj:#17130f;--zar:#ff8a3d;--t:0;--donja:0px;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--ugalj);color:var(--krem);font:500 15px/1.4 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button,input{font:inherit;color:inherit}
+#scena{position:fixed;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#scena.hvat{cursor:grabbing}
+canvas{position:relative;display:block;width:100%;height:100%;opacity:0}
+#scena.zivo canvas{opacity:1}
+.prva{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#scena::after{content:"";position:absolute;inset:auto 0 0;height:230px;pointer-events:none;background:linear-gradient(to top,rgb(16 12 8/.72),rgb(16 12 8/.34) 45%,transparent)}
+#scena::before{content:"";z-index:1;position:absolute;inset:0 0 auto;height:120px;pointer-events:none;background:linear-gradient(to bottom,rgb(20 24 30/.34),transparent)}
+header{position:fixed;inset:0 0 auto;padding:max(22px,env(safe-area-inset-top)) clamp(20px,3vw,44px) 0;display:flex;justify-content:space-between;align-items:baseline;pointer-events:none;z-index:2}
+.znak{font-size:21px;font-weight:600;letter-spacing:-.02em}
+.stanje{font-size:14px;opacity:.86}
+.dno{position:fixed;inset:auto 0 0;padding:0 clamp(20px,3vw,44px) max(28px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr minmax(260px,420px) 1fr;gap:32px;align-items:end;z-index:3;pointer-events:none}
+.dno>*{pointer-events:auto}
+h1{font-size:clamp(44px,5.4vw,84px);font-weight:500;letter-spacing:-.045em;line-height:.92}
+.mjere{margin-top:12px;font-variant-numeric:tabular-nums;opacity:.9}
+.doba{display:block}
+.doba span{display:flex;justify-content:space-between;font-size:14px;margin-bottom:2px}
+.doba output{font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(to right,var(--krem) calc(var(--t)*100%),rgb(244 239 230/.38) 0)}
+input[type=range]::-moz-range-track{height:2px;background:rgb(244 239 230/.38)}
+input[type=range]::-moz-range-progress{height:2px;background:var(--krem)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-10px;border-radius:50%;background:color-mix(in oklab,var(--krem),var(--zar) calc(var(--t)*100%));box-shadow:0 0 calc(var(--t)*26px) calc(var(--t)*5px) rgb(255 138 61/.7)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:color-mix(in oklab,var(--krem),var(--zar) calc(var(--t)*100%));box-shadow:0 0 calc(var(--t)*26px) calc(var(--t)*5px) rgb(255 138 61/.7)}
+.ulaz{justify-self:end;min-height:52px;padding:0 26px;border:0;border-radius:3px;background:var(--krem);color:var(--ugalj);font-weight:600;cursor:pointer;transition:background-color .16s ease-out,transform .12s ease-out}
+.ulaz:active{transform:scale(.98)}
+.ulaz[disabled]{opacity:.5;cursor:default}
+@media (hover:hover){.ulaz:not([disabled]):hover{background:#fff}}
+:focus-visible{outline:2px solid var(--krem);outline-offset:4px}
+.tacka{position:fixed;left:0;top:0;z-index:2;background:none;border:0;padding:0;cursor:pointer;display:grid;justify-items:center;gap:8px;min-width:76px;transition:opacity .22s ease-out;will-change:transform}
+.tacka i{width:54px;height:24px;border:2px solid var(--krem);border-radius:50%;box-shadow:0 0 0 5px rgb(244 239 230/.16),0 3px 14px rgb(0 0 0/.45);transition:background-color .16s ease-out}
+.tacka b{font-weight:600;font-size:14px;padding:3px 9px;background:rgb(23 19 15/.74);border-radius:3px}
+@media (hover:hover){.tacka:hover i{background:rgb(244 239 230/.4)}}
+.tacka[hidden]{display:none}
+.uputa{position:fixed;left:50%;top:max(20px,env(safe-area-inset-top));transform:translateX(-50%);padding:9px 16px;background:rgb(23 19 15/.66);border-radius:3px;pointer-events:none;transition:opacity .3s ease-out;z-index:2}
+.uputa.nema{opacity:0}
+.greska{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:24px;z-index:9;background:var(--ugalj)}
+.greska[hidden]{display:none}
+@media (max-width:760px){
+ :root{--donja:226px}
+ #scena::after{height:calc(var(--donja) + 120px);background:linear-gradient(to top,var(--ugalj) calc(var(--donja) - 30px),transparent)}
+ .dno{grid-template-columns:1fr auto;gap:18px 16px}
+ .doba{grid-column:1/-1;order:3}
+ .dno{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ h1{font-size:52px}
+ .uputa{top:max(68px,calc(env(safe-area-inset-top) + 48px))}
+ .mjere{font-size:14px;margin-top:8px}
+ body.unutra #scena::after{height:200px;background:linear-gradient(to top,rgb(16 12 8/.86),transparent)}
+}
+@media (max-aspect-ratio:79/100){ #scena{background:rgb(147 171 197)} .prva{inset:auto 0 calc(var(--donja) - 34px);height:auto;aspect-ratio:4/5;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)} }
+</style>
+</head>
+<body>
+<div id="scena"><picture><source media="(max-aspect-ratio:79/100)" srcset="mediji/k_m_000_d.webp"><img class="prva" src="mediji/k_000_d.webp" alt="" fetchpriority="high" draggable="false"></picture><canvas aria-label="Kuća Suton. Povuci da je obiđeš." role="img" tabindex="0"></canvas></div>
+<header><div class="znak">Ognjište</div><div class="stanje" aria-live="polite"></div></header>
+<p class="uputa nema">Povuci da obiđeš kuću</p>
+<div class="dno">
+  <div><h1>Suton</h1><p class="mjere">100 m², dvije spavaće sobe</p></div>
+  <label class="doba"><span>Doba dana<output>17:10</output></span><input type="range" min="0" max="1" step="0.001" value="0" aria-label="Doba dana"></label>
+  <button class="ulaz" disabled>Uđi u kuću</button>
+</div>
+<div class="greska" hidden><p>Ovaj uređaj ne može da prikaže kuću uživo.</p></div>
+<link rel="modulepreload" href="motor.js">
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dva pravca dizajna | Ognjište</title><link rel="icon" href="data:,"><link rel="stylesheet" href="tokeni.css">
+<style>
+body{display:grid;min-height:100svh;grid-template-columns:1fr 1fr;color:#f7f5ef;background:#12171c}
+a{position:relative;display:flex;flex-direction:column;justify-content:end;overflow:hidden;min-height:50svh;padding:clamp(24px,4vw,60px)}
+a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 700ms var(--izlaz)}
+a[data-pravac=a]::before{content:"";position:absolute;z-index:1;inset:45% 0 0;background:linear-gradient(transparent,rgb(18 16 10/.82))}
+a[data-pravac=b]{background:#b34e2a}a[data-pravac=b] img{height:72%;object-position:50% 40%}
+a>*:not(img){position:relative;z-index:2}
+h2{font-family:var(--pismo);font-size:clamp(40px,5.4vw,88px)}[data-pravac=b] h2{font-stretch:114%;font-weight:680;letter-spacing:-.045em}
+p{font-family:var(--pismo);font-size:18px;max-width:30em;margin-top:12px}
+@media(hover:hover){a:hover img{transform:scale(1.02)}}
+@media(max-width:760px){body{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a href="a.html" data-pravac="a"><img src="slike/l/suton.webp" alt=""><h2>Dan</h2><p>Pravac A. Sve kuće stoje na istoj livadi, a kupac prelazi iz jedne u drugu kroz jedan dan.</p></a>
+<a href="b.html" data-pravac="b"><img src="slike/s/suton.webp" alt=""><h2>Elementi</h2><p>Pravac B. Svaka kuća ima svoju boju, a prvi ekran pokazuje kako se sklapa iz dijelova.</p></a>
+</body>
+</html>

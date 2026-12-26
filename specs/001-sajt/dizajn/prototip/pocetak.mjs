@@ -1,0 +1,10 @@
+// node pocetak.mjs : gdje odlazi vrijeme do prve slike (zaseban Chrome bez prozora)
+import { spawn } from 'node:child_process'; import { mkdtempSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'
+const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--remote-debugging-port=9342', `--user-data-dir=${mkdtempSync(join(tmpdir(), 'ognj-'))}`, '--no-first-run', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--window-size=1440,810', 'about:blank'], { stdio: 'ignore' }), ceka = ms => new Promise(r => setTimeout(r, ms))
+setTimeout(() => { ch.kill(); process.exit(1) }, 40000).unref()
+let t; for (let i = 0; i < 60 && !t; i++) { await ceka(200); try { t = (await (await fetch('http://127.0.0.1:9342/json')).json()).find(x => x.type === 'page') } catch {} }
+const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r); let id = 0; const c = new Map(); ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id) c.get(m.id)(m.result) }
+const z = (method, params = {}) => new Promise(r => { c.set(++id, r); ws.send(JSON.stringify({ id, method, params })) }), js = async x => (await z('Runtime.evaluate', { expression: x, awaitPromise: true, returnByValue: true })).result?.value
+for (const k of ['hladno', 'ponovo']) { await z('Page.navigate', { url: 'http://localhost:4630/proba/' }); await ceka(5000)
+  console.log(k, await js("new Promise(r=>{let l=0;new PerformanceObserver(x=>{for(const e of x.getEntries())l=e.startTime}).observe({type:'largest-contentful-paint',buffered:true});setTimeout(()=>r(l),100)}).then(lcp=>JSON.stringify({lcp:Math.round(lcp),dcl:Math.round(performance.timing.domContentLoadedEventEnd-performance.timing.navigationStart),m:performance.getEntriesByType('mark').map(m=>m.name+' '+Math.round(m.startTime)),r:performance.getEntriesByType('resource').slice(0,9).map(r=>r.name.split('/').pop()+' '+Math.round(r.startTime)+'-'+Math.round(r.responseEnd))}))")) }
+ws.close(); ch.kill(); process.exit(0)

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Put do useljenja | Ognjište</title>
+<meta name="description" content="Šest koraka od placa do ključa: koliko traje svaki i šta radi ko.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../tokeni.css"><link rel="stylesheet" href="dijelovi.css">
+<style>
+.put{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
+.slike{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--noc)}
+.slike img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 100%}
+.slike img:not(:first-child){clip-path:inset(100% 0 0)}
+.sat{position:absolute;z-index:3;left:var(--rub);bottom:30px;color:var(--svjetlo);font-size:clamp(44px,5vw,80px);font-weight:600;letter-spacing:-.05em;line-height:1}
+.slike::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,rgb(18 16 10/.72))}
+.koraci{padding:0 clamp(28px,4.6vw,84px)}
+.uvod{min-height:72svh;display:grid;align-content:end;gap:18px;padding:120px 0 9vh}
+.uvod h1{font-size:clamp(46px,5.4vw,88px)}.uvod p{font-size:var(--t-uvod);max-width:28em}
+.koraci li.k{min-height:86svh;padding:34px 0;border-top:1px solid var(--tinta);display:grid;align-content:start;gap:16px}
+.k h2{font-size:clamp(32px,3.2vw,50px)}.k .traje{font-size:var(--t-jako);font-weight:600;letter-spacing:-.015em}
+.k>p{font-size:var(--t-uvod);max-width:30em}
+.ko{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:10px}
+.ko h3{font-size:16px;letter-spacing:0;padding-bottom:8px;border-bottom:1px solid var(--linija)}.ko p{padding-top:10px;font-size:16px;line-height:1.5}
+.zavrsi{background:var(--noc);color:var(--svjetlo);padding:clamp(64px,8vw,120px) var(--rub);display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:end}
+@media (max-width:760px){
+  .put{grid-template-columns:1fr}.slike{height:44svh;z-index:3}.sat{bottom:16px;font-size:40px}
+  .koraci{padding:0 var(--rub)}.uvod{min-height:0;padding:28px 0 34px}.koraci li.k{min-height:58svh;padding:26px 0 40px}
+}
+</style>
+</head>
+<body>
+<header class="vrh puna"></header>
+<main>
+<div class="put">
+  <div class="slike" id="slike"><div class="sat" id="sat" aria-hidden="true"></div></div>
+  <div class="koraci"><div class="uvod"><h1>Od placa do ključa</h1><p>U primjeru prođe 5 do 7 mjeseci. Najviše vremena odu dozvola i završni radovi, a sama kuća se podigne za nekoliko dana.</p></div><ol id="koraci"></ol></div>
+</div>
+<section class="zavrsi"><h2>Počni od placa</h2><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="dugme svijetlo" href="upit.html">Pošalji upit</a><a class="dugme obod" href="plac.html">Vidi kuću na svom placu</a></div></section>
+</main>
+<footer class="podnozje"></footer>
+<script src="kuce.js"></script><script src="izbor.js"></script><script src="zajednicko.js"></script>
+<script>
+const K = [
+  ['Plac', '1 do 2 sedmice', 'Provjerimo da li na placu može da se gradi, kakvo je tlo i kako stiže kamion.', 'Pošalješ list nepokretnosti i nekoliko fotografija.', 'Dolazimo na plac i kažemo šta može, a šta ne.', 'plac'],
+  ['Projekat i dozvola', '2 do 3 mjeseca', 'Kuća već ima projekat. Prilagođava se tvom placu i propisima opštine.', 'Potpišeš zahtjev i platiš takse opštini.', 'Pripremimo projekat i vodimo papire do dozvole.', 'plac'],
+  ['Temelj', '2 do 3 sedmice', 'Dok se beton suši, zidovi tvoje kuće već se prave u hali.', 'Obezbijediš pristup, struju i vodu na placu.', 'Iskop, ploča, izolacija i priključci.', 'temelj'],
+  ['Montaža', 'oko 2 sedmice', 'Zidovi stižu gotovi. Četvrtog dana kuća je pod krovom, a zatim se zatvaraju spojevi i fasada.', 'Dođeš da gledaš. Najljepši je dan kad stigne krov.', 'Dizalica, ekipa i kontrola svakog spoja.', 'montaza'],
+  ['Završni radovi', '6 do 10 sedmica', 'Instalacije, podovi, kupatilo i boje. U sivoj fazi ovaj dio radiš sam, svojim tempom.', 'Izabereš boje, pločice i raspored utičnica.', 'Izvodimo radove i svake sedmice šaljemo slike.', 'gotova'],
+  ['Ključ', '1 dan', 'Prođemo kroz kuću zajedno i zapišemo sve što treba popraviti.', 'Provjeriš svaku sobu i potpišeš prijem.', 'Predajemo ključ, uputstva i garanciju.', 'vece']]
+const $ = s => document.querySelector(s), S = { plac: 'slike/livada.webp', temelj: 'slike/temelj.webp', montaza: 'slike/skl/12.webp', gotova: '../pravci/slike/l/suton.webp', vece: '../pravci/slike/e/terasa.webp' }
+$('#koraci').innerHTML = K.map(k => `<li class="k"><h2>${k[0]}</h2><p class="traje">${k[1]}</p><p>${k[2]}</p><div class="ko"><div><h3>Ti</h3><p>${k[3]}</p></div><div><h3>Mi</h3><p>${k[4]}</p></div></div></li>`).join('')
+const im = Object.entries(S).map(([k, u]) => { const i = new Image(); i.src = u; i.alt = ''; i.dataset.k = k; $('#sat').before(i); return i }), li = [...document.querySelectorAll('.k')], REDOM = Object.keys(S)
+/* nova slika se podigne odozdo dok njen korak dolazi do sredine, kao zid koji dizalica spušta na mjesto */
+let c = false; const r = () => { c = false; const M = innerWidth <= 760, prag = M ? innerHeight * .95 : innerHeight * .9, dug = innerHeight * .42; let sad = -1; const p = {}
+  li.forEach((l, i) => { const t = l.getBoundingClientRect().top, x = Math.max(0, Math.min(1, (prag - t) / dug)), k = K[i][5]; p[k] = Math.max(p[k] || 0, x); if (x > .5) sad = i })
+  im.forEach((i, n) => { if (n) i.style.clipPath = `inset(${(1 - (p[REDOM[n]] || 0)) * 100}% 0 0)` }); $('#sat').textContent = sad < 0 ? '' : K[sad][0] === 'Projekat i dozvola' ? 'Dozvola' : K[sad][0] }
+addEventListener('scroll', () => { if (!c) { c = true; requestAnimationFrame(r) } }, { passive: true }); addEventListener('resize', r); r()
+</script>
+</body>
+</html>

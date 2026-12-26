@@ -1,0 +1,7 @@
+# Dodati na kraj javnog Caddyfile-a na serveru. Koristi (hq_zaglavlja), koji već postoji.
+# Prije toga: DNS A zapis „ognjiste“ na adresu servera, kopija starog fajla i `caddy validate`.
+# Poslije reload-a odmah provjeriti portfolio, app, demo i ponuda.
+ognjiste.vladandjurovic.com {
+	import hq_zaglavlja
+	reverse_proxy ognjiste:80
+}

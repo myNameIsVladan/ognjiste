@@ -1,0 +1,39 @@
+{
+  "ime": "montazne-kuce",
+  "klijent": null,
+  "moduli": [
+    "sajt",
+    "web-app"
+  ],
+  "imaInterfejs": true,
+  "krugoviDizajna": 2,
+  "kreiran": "2026-12-24",
+  "brief": {
+    "krug": 6,
+    "odobren": "2026-12-24"
+  },
+  "aktivnaCjelina": "001-sajt",
+  "cjeline": {
+    "001-sajt": {
+      "faza": "na-cekanju",
+      "odobrenja": {
+        "probaKvaliteta": "2026-12-25",
+        "dizajn": "2026-12-26",
+        "spec": "2026-12-26",
+        "plan": null,
+        "zadaci": null
+      }
+    }
+  },
+  "stack": {},
+  "napomene": [
+    "Demo za više firmi, brend Ognjište.",
+    "Proba kvaliteta ide u specs/001-sajt/dizajn/prototip/.",
+    "Redosljed po odobrenom konceptu: proba kvaliteta, dizajn, pa spec i plan (dizajn ide prije speca, Vladan odobrio 2026-12-24 i potvrdio 2026-12-25).",
+    "Izabran pravac dizajna A „Dan“ (Vladan, 2026-12-25). Ključni ekrani u specs/001-sajt/dizajn/prototip/ekrani/ čekaju odobrenje.",
+    "Krug izmjena 1 (Vladan, 2026-12-25): izbačena tema dana i imena po dobu dana; ponuda je obična, kartice sa velikim slikama, kuće se zovu po tipu i površini.",
+    "Dizajn odobren (Vladan, 2026-12-26), poslije kruga izmjena 1. Spec još ne postoji (dizajn je išao prije speca), pa slijedi spec, zatim plan.",
+    "Spec odobren (Vladan, 2026-12-26). Dizajn je već odobren, pa slijedi plan.",
+    "2026-12-26: ostaje na nivou demoa (odobreni prototip). Plan nije odobren i čeka klijenta; tada se nastavlja od plana."
+  ]
+}

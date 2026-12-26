@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Upit | Ognjište</title>
+<meta name="description" content="Četiri kratka koraka do ponude za tvoju kuću.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../tokeni.css"><link rel="stylesheet" href="dijelovi.css">
+<style>
+.upit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100svh}
+.lijevo{position:sticky;top:0;height:100svh;overflow:hidden;background:#9fb0bf;color:var(--svjetlo)}
+.boje,.boje .boja,.boje img,.lijevo>img{position:absolute;inset:0;width:100%;height:100%}
+.boje img,.lijevo>img{object-fit:cover;object-position:50% 100%}
+.boje img:not(.osn){opacity:0;transition:opacity 420ms ease}.boje img.tu{opacity:1}
+.lijevo::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 46%,rgb(18 16 10/.8))}
+.kuca-op{position:absolute;z-index:2;left:var(--rub);right:var(--rub);bottom:34px}
+.kuca-op h2{font-size:clamp(48px,6vw,96px)}
+.kuca-op p{font-size:var(--t-uvod);font-weight:550;margin-top:10px}
+.desno{padding:112px clamp(24px,5vw,84px) 44px;display:grid;grid-template-rows:auto 1fr;align-content:start;gap:clamp(28px,5vh,56px)}
+.tok{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tok li{padding-top:11px;border-top:2px solid var(--linija);font-size:15px;color:var(--tinta-2);transition:border-color var(--srednje) ease}
+.tok li.bilo{border-color:var(--tinta)}.tok [aria-current]{border-color:var(--vatra-t);color:var(--tinta);font-weight:600}
+.tok button{min-height:32px;text-align:left}
+.korak{display:grid;gap:26px;align-content:start;max-width:560px}
+.korak h1{font-size:clamp(34px,3.6vw,54px)}
+.korak.ulazi{animation:korak var(--panel) var(--izlaz)}@keyframes korak{from{opacity:0;transform:translateX(var(--od,24px))}}
+.dalje{display:flex;gap:12px;align-items:center;margin-top:6px}
+.spisak li{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--linija)}.spisak li:first-child{border-top:1px solid var(--tinta)}
+.spisak span:first-child{color:var(--tinta-2)}.spisak span:last-child{font-weight:550}
+.kako{display:grid;gap:10px}
+.zamka{position:absolute;left:-9999px}
+.papir{display:none}
+@media (max-width:900px){
+  .upit{grid-template-columns:1fr}.lijevo{position:relative;height:38svh;min-height:270px}.desno{padding:26px var(--rub) 44px;gap:28px}.kuca-op{bottom:18px}.kuca-op h2{font-size:46px}.kuca-op p{font-size:15px;margin-top:4px}
+  .tok{gap:8px}.tok li{font-size:14px}.dalje .dugme{flex:1}
+}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff}body>*:not(.papir){display:none!important}
+  .papir{display:block;color:#000;font-size:10.5pt}.papir .slika{position:relative;width:100%;aspect-ratio:16/9;margin:6mm 0}.papir .slika *{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.papir .boja img:not(.osn){opacity:1}
+  .papir h1{font-size:34pt}.papir .red{display:grid;grid-template-columns:1fr 1fr;gap:8mm}.papir li{display:flex;justify-content:space-between;gap:6mm;padding:1.6mm 0;border-bottom:.2mm solid #999}.papir .osn-crtez{width:100%}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="vrh puna"></header>
+<main class="upit">
+  <div class="lijevo"><div class="boje" id="boje"></div><img id="druga" alt="" hidden><div class="kuca-op"><h2 id="ime"></h2><p id="op"></p></div></div>
+  <div class="desno">
+    <ol class="tok" id="tok"></ol>
+    <form id="f" novalidate></form>
+  </div>
+</main>
+<section class="papir" id="papir" aria-hidden="true"></section>
+<script src="../pravci/slike/mjere.js"></script><script src="kuce.js"></script><script src="izbor.js"></script><script src="zajednicko.js"></script>
+<script>
+const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], f = $('#f'), P = Object.assign({ plac: '', mjesto: '', rok: '', budzet: '', ime: '', kontakt: '', nacin: 'Poziv', poruka: '' }, JSON.parse(sessionStorage.upit || '{}'))
+const KORACI = ['Kuća', 'Plac', 'Rok', 'Kontakt']; let k = 0, najdalje = 0
+const izb = (n, l, v) => `<fieldset class="izbor krupno"><legend>${l}</legend>${v.map(x => `<label><input type="radio" name="${n}" value="${x}"${P[n] === x ? ' checked' : ''}><span>${x}</span></label>`).join('')}</fieldset>`
+const spisak = i => Izbor.spisak(i).map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join('')
+const EKRAN = [
+  () => { const i = Izbor.daj(); return `<h1>Ovo je tvoja kuća</h1><ul class="spisak">${spisak(i)}<li><span>Okvirno</span><span>${Izbor.tekst(i)}</span></li></ul><div class="dalje"><button class="dugme">Nastavi</button><a class="veza" href="${Izbor.uredjena(i) ? 'panorama-100.html#uredi' : 'pocetna.html#kuce'}">${Izbor.uredjena(i) ? 'Promijeni boje' : 'Izaberi drugu kuću'}</a></div>` },
+  () => `<h1>Gdje gradiš?</h1>${izb('plac', 'Plac', ['Imam plac', 'Tražim plac', 'Još ne znam'])}<label class="polje">Mjesto<input name="mjesto" value="${P.mjesto}" placeholder="Žabljak, Kolašin, Bar…" autocomplete="address-level2" aria-describedby="j1"><span class="jav" id="j1">Zbog dostave i snijega na krovu.</span></label>${dugmad()}`,
+  () => `<h1>Kada i za koliko?</h1>${izb('rok', 'Početak gradnje', ['Što prije', 'Ove godine', 'Iduće godine', 'Samo gledam'])}${izb('budzet', 'Budžet za kuću', ['do 50.000 €', '50 do 100.000 €', 'preko 100.000 €', 'Ne znam'])}${dugmad()}`,
+  () => `<h1>Kome odgovaramo?</h1><label class="polje">Ime<input name="ime" value="${P.ime}" autocomplete="name" aria-describedby="j2"><span class="jav" id="j2"></span></label>${izb('nacin', 'Kako da ti se javimo', ['Poziv', 'WhatsApp', 'Viber', 'Mejl'])}<label class="polje">Telefon ili mejl<input name="kontakt" value="${P.kontakt}" autocomplete="tel" aria-describedby="j3"><span class="jav" id="j3">Koristimo ga samo za odgovor na ovaj upit.</span></label><label class="polje">Poruka, ako želiš<textarea name="poruka" rows="2">${P.poruka}</textarea></label><label class="zamka" aria-hidden="true">Ne popunjavaj<input name="web" tabindex="-1" autocomplete="off"></label><div id="pukao"></div><div class="dalje"><button class="dugme" id="posalji">Pošalji upit</button><button type="button" class="veza" data-nazad>Nazad</button></div>`,
+  () => `<h1>Upit je spreman, ${P.ime.split(' ')[0]}</h1><p class="poruka">Ovo je demo, pa se upit ne šalje. Na pravom sajtu upit stiže firmi, a ovdje piše kada će ti se javiti.</p><ul class="spisak">${spisak()}<li><span>Okvirno</span><span>${Izbor.tekst()}</span></li>${P.mjesto ? `<li><span>Mjesto</span><span id="m-u"></span></li>` : ''}</ul><div class="kako"><button type="button" class="dugme" id="pdf">Sačuvaj kao PDF</button><a class="dugme obod" id="wa" target="_blank" rel="noopener">Podijeli na WhatsApp</a><a class="veza" href="put.html">Šta slijedi poslije upita</a></div>`]
+const dugmad = () => '<div class="dalje"><button class="dugme">Nastavi</button><button type="button" class="veza" data-nazad>Nazad</button></div>'
+const TEKST = () => { const i = Izbor.daj(); return `Zanima me kuća ${Izbor.kuca(i).ime}, ${Izbor.kuca(i).m2} m². ` + Izbor.spisak(i).slice(1).map(x => x.join(': ')).join('; ') + `. Okvirno ${Izbor.tekst(i)}.` }
+function crtaj(n, smjer = 1) {
+  k = n; najdalje = Math.max(najdalje, Math.min(3, n)); $('#tok').innerHTML = KORACI.map((t, i) => `<li class="${i < k ? 'bilo' : ''}"${i === k ? ' aria-current="step"' : ''}>${i < k && k < 4 ? `<button type="button" data-k="${i}">${t}</button>` : t}</li>`).join('')
+  const d = document.createElement('div'); d.className = 'korak' + (smjer ? ' ulazi' : ''); d.style.setProperty('--od', 24 * smjer + 'px'); d.innerHTML = EKRAN[k](); f.replaceChildren(d)
+  if ($('#wa')) { $('#wa').href = 'https://wa.me/?text=' + encodeURIComponent(TEKST()); $('#pdf').onclick = () => { papir(); setTimeout(print, 250) }; if ($('#m-u')) $('#m-u').textContent = P.mjesto }
+  if (smjer) { if (innerWidth <= 900) $('.desno').scrollIntoView({ block: 'start' }); $('h1', d).tabIndex = -1; $('h1', d).focus({ preventScroll: true }); $('h1', d).style.outline = 'none' }
+}
+const upisi = () => { for (const [n, v] of new FormData(f)) if (n in P) P[n] = v; sessionStorage.upit = JSON.stringify(P) }
+const losa = (n, t) => { const x = f.elements[n], j = $('#' + x.getAttribute('aria-describedby')); x.setAttribute('aria-invalid', 'true'); j.textContent = t; return x }
+f.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid')) { e.target.removeAttribute('aria-invalid'); $('#' + e.target.getAttribute('aria-describedby')).textContent = '' } upisi() })
+f.addEventListener('click', e => { if (e.target.closest('[data-nazad]')) { upisi(); crtaj(k - 1, -1) } })
+$('#tok').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { upisi(); crtaj(+b.dataset.k, -1) } })
+f.addEventListener('submit', async e => {
+  e.preventDefault(); upisi(); let l = null
+  if (k === 1 && !P.mjesto.trim() && P.plac === 'Imam plac') l = losa('mjesto', 'Upiši mjesto ili opštinu, da znamo gdje je plac.')
+  if (k === 3) { if (!/^\S+@\S+\.\S{2,}$/.test(P.kontakt.trim()) && P.kontakt.replace(/\D/g, '').length < 8) l = losa('kontakt', P.kontakt.trim() ? 'Provjeri broj ili mejl, nešto nedostaje.' : 'Upiši telefon ili mejl na koji možemo da odgovorimo.'); if (!P.ime.trim()) l = losa('ime', 'Upiši ime.') }
+  if (l) return l.focus()
+  if (k < 3) return crtaj(k + 1)
+  const b = $('#posalji'); b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = 'Šaljem'; await new Promise(r => setTimeout(r, 1100))
+  if (/greska/.test(location.search) && !window.__drugi) { window.__drugi = 1; b.disabled = false; b.removeAttribute('aria-busy'); b.textContent = 'Pošalji ponovo'; $('#pukao').innerHTML = '<p class="poruka greska" role="alert">Upit nije poslat jer je veza prekinuta. Sve što si upisao je ostalo ovdje.</p>'; return }
+  crtaj(4)
+})
+function papir() { const i = Izbor.daj(), q = Izbor.kuca(i); $('#papir').innerHTML = `<b>Ognjište</b><div class="slika"></div><h1>${q.ime}</h1><div class="red"><ul>${Izbor.spisak(i).map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')}<li><span>Okvirno</span><b>${Izbor.tekst(i)}</b></li></ul>${q.id === 'suton' ? '<img class="osn-crtez" src="../pravci/slike/e/o_suton_a.webp" alt="">' : ''}</div><p>Cijena je primjer i ne predstavlja ponudu. Tačan iznos zavisi od placa.</p>`; const s = $('.slika', $('#papir')); if (Izbor.uredjena(i)) slojeviKuce(s, i); else s.innerHTML = `<img src="../pravci/slike/p/${q.id}.webp" alt="">` }
+{ const id = new URLSearchParams(location.search).get('kuca'); if (id && KUCE.some(x => x.id === id || x.slug === id)) Izbor.stavi({ kuca: KUCE.find(x => x.id === id || x.slug === id).id })
+  const i = Izbor.daj(), q = Izbor.kuca(i); $('#ime').textContent = q.ime; $('#op').textContent = `${q.m2} m², ${U.sobe(q.sobe)}, ${i.faza === 'siva' ? 'siva faza' : 'ključ u ruke'}`
+  if (Izbor.uredjena(i)) slojeviKuce($('#boje'), i); else { $('#druga').hidden = false; $('#druga').src = `../pravci/slike/p/${q.id}.webp` } }
+crtaj(0, 0)
+</script>
+</body>
+</html>

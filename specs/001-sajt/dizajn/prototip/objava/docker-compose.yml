@@ -1,0 +1,18 @@
+# Na serveru: /opt/ognjiste/. Mreža „web“ već postoji (javni Caddy).
+name: ognjiste
+services:
+  ognjiste:
+    image: caddy:2-alpine
+    container_name: ognjiste
+    restart: unless-stopped
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./:/podaci:ro
+    mem_limit: 96m
+    networks: [web]
+    logging:
+      driver: json-file
+      options: { max-size: 5m, max-file: '2' }
+networks:
+  web:
+    external: true
